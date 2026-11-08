@@ -1,0 +1,8 @@
+{
+  "_readme": "End-screen code words (vwj-doc-standard §17, Nov 2026). Each code becomes https://vibewithjudeo.com/<code>/, a noindex page (not in the sitemap) that forwards to the film's free Kit case-file page. The code is a typeable shortcut shown on the film's end screen (TV and phone viewers can't click a description link); the same file is always linked on description line 1 and in the pinned comment, so nothing is held back from anyone. code: 3-20 lowercase letters, must not clash with a site path. slug: the live https://vibewithjudeo.kit.com/<slug> page (check it returns 200 before adding). utm_campaign: the video id once known, else the code.",
+  "codes": [
+    { "code": "howland", "slug": "earhart", "title": "Amelia Earhart and the Taraia Object", "utm_campaign": "howland" },
+    { "code": "whitefish", "slug": "edmund-fitzgerald", "title": "The Edmund Fitzgerald", "utm_campaign": "whitefish" },
+    { "code": "sheerness", "slug": "richard-montgomery", "title": "The SS Richard Montgomery", "utm_campaign": "sheerness" }
+  ]
+}

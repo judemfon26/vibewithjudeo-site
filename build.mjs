@@ -315,8 +315,8 @@ ${PLAYER_JS}`;
 }
 
 // Simple content pages
-function simple(urlPath, { title, description, label, h1, html, after = "", noindex = false }) {
-  add(urlPath, layout({ urlPath, title, description, extraHead: noindex ? '<meta name="robots" content="noindex">\n' : "", body: `<div class="wrap narrow prose page-head">
+function simple(urlPath, { title, description, label, h1, html, after = "", noindex = false, refresh = "" }) {
+  add(urlPath, layout({ urlPath, title, description, extraHead: (noindex ? '<meta name="robots" content="noindex">\n' : "") + (refresh ? `<meta http-equiv="refresh" content="1; url=${esc(refresh)}">\n` : ""), body: `<div class="wrap narrow prose page-head">
 <p class="label">${esc(label)}</p>
 <h1>${esc(h1)}</h1>
 ${html}
@@ -427,6 +427,32 @@ simple("/privacy/", {
 <p>Questions about your data: <a href="mailto:${site.email}">${site.email}</a>.</p>
 <p class="small">Last updated ${longDate(BUILD_DATE.replace(/-/g, ""))}.</p>`,
 });
+
+// End-screen code words (vwj-doc-standard §17): vibewithjudeo.com/<code>/ forwards to the film's free Kit case-file page.
+// noindex (so not in the sitemap); the same file is always linked on the video's description line 1, so nothing is gated behind watching.
+{
+  const codesFile = path.join(ROOT, "content/codes.json");
+  const codes = fs.existsSync(codesFile) ? JSON.parse(fs.readFileSync(codesFile, "utf8")).codes || [] : [];
+  const taken = new Set(pages.map((p) => p.urlPath.split("/")[1]));
+  for (const c of codes) {
+    if (!/^[a-z]{3,20}$/.test(c.code)) throw new Error(`codes.json: bad code "${c.code}" (3-20 lowercase letters)`);
+    if (!/^[a-z0-9-]+$/.test(c.slug)) throw new Error(`codes.json: bad Kit slug "${c.slug}"`);
+    if (taken.has(c.code)) throw new Error(`codes.json: code "${c.code}" clashes with an existing site path`);
+    taken.add(c.code);
+    const kit = `https://vibewithjudeo.kit.com/${c.slug}?utm_source=youtube&utm_medium=endscreen&utm_campaign=${encodeURIComponent(c.utm_campaign || c.code)}`;
+    simple(`/${c.code}/`, {
+      title: `${c.title}: Free Case File · Vibe with Judeo`,
+      description: `You typed the code from the end of the film. This page opens the free ${c.title} case file from Vibe with Judeo: timeline, maps and every source.`,
+      label: "The Case Files · free",
+      h1: `Your free case file: ${c.title}`,
+      noindex: true,
+      refresh: kit,
+      html: `<p class="lede">Taking you to the free case file now. If nothing happens, <a href="${esc(kit)}" rel="noopener">open the ${esc(c.title)} case file</a>.</p>
+<p>The case file is free. Enter your email on the next page and confirm it, and the PDF is yours. Every email has a one-click unsubscribe link. Read the <a href="../privacy/">site privacy notice</a>.</p>
+<p class="small">More free files are on the shelf: <a href="../case-files/">vibewithjudeo.com/case-files</a>.</p>`,
+    });
+  }
+}
 
 // 404 (served by Pages at any depth: links are relative to <base>)
 pages.push({
