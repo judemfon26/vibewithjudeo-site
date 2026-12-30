@@ -66,6 +66,8 @@ def films():
     yt = {v["id"]: v for v in json.load(open(os.path.join(ROOT, "content", "youtube.json")))}
     for fp in sorted(glob.glob(os.path.join(ROOT, "content", "films", "*.json"))):
         f = json.load(open(fp))
+        if not f.get("id") or f.get("status", "published") != "published":
+            continue
         base = os.path.join(OUT, f["slug"])
         if os.path.exists(base + "-1280.jpg") and not FORCE:
             continue

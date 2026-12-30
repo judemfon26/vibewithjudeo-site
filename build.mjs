@@ -46,6 +46,21 @@ const guideWords = (g) => g.sections.reduce((n, s) => n + [...(s.paragraphs || [
 // ---------- helpers ----------
 const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const fitTitle = (t) => {
+  const clean = String(t ?? "")
+    .replace(/\s*(?:\||·)\s*Vibe with Judeo\s*(?:(?:\||·)\s*Vibe with Judeo\s*)?$/i, "")
+    .trim();
+  const branded = `${clean} · ${site.name}`;
+  if (branded.length <= 60) return branded;
+  if (clean.length <= 60) return clean;
+  return clean.slice(0, 59).replace(/\s+\S*$/, "").replace(/[:|·—–,-]+$/, "").trim();
+};
+const fitDesc = (d) => {
+  const s = String(d ?? "").replace(/\s+/g, " ").trim();
+  if (s.length <= 160) return s;
+  const cut = s.slice(0, 158).replace(/\s+\S*$/, "").replace(/[,;:\s-]+$/, "");
+  return /[.!?]$/.test(cut) ? cut : cut + ".";
+};
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const ymd = (d) => ({ y: +d.slice(0, 4), m: +d.slice(4, 6), d: +d.slice(6, 8) });
 const longDate = (d) => { const x = ymd(d); return `${x.d} ${MONTHS[x.m - 1]} ${x.y}`; };
@@ -115,11 +130,15 @@ const subscribeBand = () => `<section class="subscribe-band">
 </section>`;
 
 // ---------- layout ----------
-function layout({ urlPath, title, description, body, ogImage, ogType = "website", jsonld = [], extraHead = "", is404 = false }) {
+function layout({ urlPath, title, description, body, ogImage, ogType = "website", jsonld = [], extraHead = "", is404 = false, noAds = false }) {
   const depth = is404 ? 0 : urlPath.split("/").filter(Boolean).length;
   const r = "../".repeat(depth);
   const canonical = abs(urlPath);
   const img = ogImage || abs("/img/brand/og-default.jpg");
+  const fullTitle = urlPath === "/" ? String(title).trim() : fitTitle(title);
+  const fullDesc = fitDesc(description);
+  const isNoindex = is404 || /name="robots"[^>]*content="noindex/i.test(extraHead);
+  const showAds = !is404 && !noAds && !isNoindex;
   const nav = [["films/", "Films"], ["guides/", "Guides"], ["case-files/", "Case Files"], ["newsletter/", "Newsletter"], ["shop/", "Shop"], ["about/", "About"]]
     .map(([h, t]) => `<a href="${r}${h}"${urlPath.startsWith("/" + h) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
@@ -128,20 +147,20 @@ function layout({ urlPath, title, description, body, ogImage, ogType = "website"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${is404 ? `<script>document.write('<base href="'+(/\\.github\\.io$/.test(location.hostname)?'/vibewithjudeo-site/':'/')+'"><link rel="icon" href="favicon.ico">');</script><noscript><base href="/"></noscript>` : ""}
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(fullDesc)}">
 ${is404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:type" content="${ogType}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(fullDesc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${img}">
-<meta property="og:image:alt" content="${esc(title)}">
+<meta property="og:image:alt" content="${esc(fullTitle)}">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(fullDesc)}">
 <meta name="twitter:image" content="${img}">
 <meta name="theme-color" content="#F4F1EB">
 ${is404 ? `<style>${fs.readFileSync(path.join(ROOT, "static/style.css"), "utf8")}</style>` : `<link rel="icon" href="${r}favicon.ico" sizes="any">
@@ -149,7 +168,7 @@ ${is404 ? `<style>${fs.readFileSync(path.join(ROOT, "static/style.css"), "utf8")
 <link rel="apple-touch-icon" href="${r}img/brand/apple-touch-icon.png">
 <link rel="preload" href="${r}fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}style.css">`}
-${is404 ? "" : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>`}
+${showAds ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}" crossorigin="anonymous"></script>` : ""}
 ${GA4_ID && !is404 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA4_ID}',{anonymize_ip:true});</script>` : ""}
 ${extraHead}${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
@@ -219,8 +238,8 @@ const add = (urlPath, html) => pages.push({ urlPath, html });
 <div class="wrap">${subscribeBand()}</div>`;
   add("/", layout({
     urlPath: "/",
-    title: "Vibe with Judeo · Documentaries on Expeditions, Disasters and Mysteries",
-    description: "Narrated documentaries on real expeditions, disasters, mysteries and money, with sources for every film. Watch free, get the Case Files, and shop the Judeo Archive.",
+    title: "Vibe with Judeo · Expeditions, Disasters & Mysteries",
+    description: "Narrated documentaries on real expeditions, disasters, mysteries and money, with sources for every film. Watch free and read the Case Files.",
     body,
     jsonld: [
       { "@context": "https://schema.org", "@type": "Organization", "@id": abs("/#org"), name: site.name, url: abs("/"), logo: abs("/img/brand/icon-512.png"), email: site.email, sameAs: [site.youtubeChannel, `https://www.youtube.com/channel/${site.channelId}`, site.shopUrl] },
@@ -254,6 +273,14 @@ const add = (urlPath, html) => pages.push({ urlPath, html });
   }));
 }
 
+// Map each film slug to its matching deep-dive guide(s) for bi-directional internal linking
+const guidesByFilm = {};
+for (const g of guides) {
+  for (const s of g.films || []) {
+    (guidesByFilm[s] = guidesByFilm[s] || []).push(g);
+  }
+}
+
 // Film pages
 for (const f of films) {
   const r = "../../";
@@ -262,10 +289,10 @@ for (const f of films) {
     const sections = f.sections.map((s) => `<h2>${esc(s.heading)}</h2>\n${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("\n")}`).join("\n");
     const sourcesHtml = `<section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources &amp; further reading</h2><ul>${f.sources.map((s) => s.url ? `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>` : `<li>${esc(s.label)}</li>`).join("")}</ul></section>`;
     const rel = publishedFilms.slice(0, 3);
-    const body = `<article class="film"><div class="wrap narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="${r}">Home</a> <span aria-hidden="true">/</span> <a href="${r}films/">Films</a></nav><p class="label">${f.topics.map((t) => esc(TOPIC[t] || t)).join(" · ")} · Coming soon</p><h1>${esc(f.h1)}</h1><p class="dek">${esc(f.dek)}</p><aside class="notice" role="note">${esc(f.status_note || "This film is not yet published.")}</aside><div class="writeup">${sections}</div>${sourcesHtml}${signup(r, { id: "film-signup" })}${shopBlock(r)}</div><section class="wrap related" aria-labelledby="rel-h"><h2 id="rel-h">More films</h2><div class="grid">${rel.map((o) => card(r, o, "h3")).join("\n")}</div></section></article>`;
+    const body = `<article class="film"><div class="wrap narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="${r}">Home</a> <span aria-hidden="true">/</span> <a href="${r}films/">Films</a></nav><p class="label">${f.topics.map((t) => esc(TOPIC[t] || t)).join(" · ")} · Pre-release research note</p><h1>${esc(f.h1)}</h1><p class="dek">${esc(f.dek)}</p><aside class="notice" role="note">${esc(f.status_note || "Pre-release research companion.")}</aside><div class="writeup">${sections}</div>${sourcesHtml}${signup(r, { id: "film-signup" })}${shopBlock(r)}</div><section class="wrap related" aria-labelledby="rel-h"><h2 id="rel-h">More films</h2><div class="grid">${rel.map((o) => card(r, o, "h3")).join("\n")}</div></section></article>`;
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Films", item: abs("/films/") }, { "@type": "ListItem", position: 3, name: f.h1, item: abs(urlPath) }] };
-    const article = { "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.meta_description, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") }, publisher: { "@type": "Organization", name: site.name, url: abs("/") }, mainEntityOfPage: abs(urlPath), inLanguage: "en" };
-    add(urlPath, layout({ urlPath, title: f.seo_title, description: f.meta_description, body, jsonld: [article, crumbs], extraHead: '<meta name="robots" content="noindex">\n' }));
+    const article = { "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.meta_description, image: abs("/img/brand/og-default.jpg"), author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") }, publisher: { "@type": "Organization", name: site.name, url: abs("/"), logo: { "@type": "ImageObject", url: abs("/img/brand/icon-512.png") } }, mainEntityOfPage: abs(urlPath), inLanguage: "en" };
+    add(urlPath, layout({ urlPath, title: f.seo_title, description: f.meta_description, body, jsonld: [article, crumbs], extraHead: '<meta name="robots" content="noindex">\n', noAds: true }));
     continue;
   }
   const v = f.yt;
@@ -289,6 +316,10 @@ ${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("\n")}${s.bullets ? `
 
   const notice = site.notices?.[f.slug] ? `<aside class="notice" role="note">${site.notices[f.slug]}</aside>` : "";
   const ogImg = abs(`/img/films/${f.slug}-1280.jpg`);
+  const matchingGuides = guidesByFilm[f.slug] || [];
+  const guideCallout = matchingGuides.length
+    ? `<aside class="notice" role="note"><strong>Go deeper:</strong> ${matchingGuides.map((g) => `<a href="${r}guides/${g.slug}/">${esc(g.h1)}</a> (${guideWords(g).toLocaleString()} words)`).join(" · ")}</aside>`
+    : "";
   const body = `<article class="film">
 <div class="wrap narrow">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="${r}">Home</a> <span aria-hidden="true">/</span> <a href="${r}films/">Films</a></nav>
@@ -305,6 +336,7 @@ ${picture(r, f.slug, { sizes: "(min-width: 980px) 940px, 100vw", eager: true })}
 <p class="player-meta"><span>On YouTube: “${esc(v.title)}”</span> <a class="text-link" href="${watchUrl(v.id)}" rel="noopener">Watch on YouTube</a> <a class="text-link" href="${site.subscribeUrl}" rel="noopener">Subscribe</a></p>
 </div>
 <div class="wrap narrow">
+${guideCallout}
 <div class="writeup">
 ${sections}
 </div>
@@ -340,10 +372,17 @@ ${PLAYER_JS}`;
       { "@type": "ListItem", position: 3, name: f.h1, item: abs(urlPath) },
     ],
   };
-  const fullTitle = `${f.seo_title} · ${site.name}`;
+  const filmArticle = {
+    "@context": "https://schema.org", "@type": "Article",
+    headline: f.h1, description: fitDesc(f.meta_description), image: ogImg,
+    datePublished: uploadIso(f), dateModified: uploadIso(f),
+    author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") },
+    publisher: { "@type": "Organization", name: site.name, url: abs("/"), logo: { "@type": "ImageObject", url: abs("/img/brand/icon-512.png") } },
+    mainEntityOfPage: abs(urlPath), inLanguage: "en",
+  };
   add(urlPath, layout({
-    urlPath, title: fullTitle.length <= 72 ? fullTitle : f.seo_title, description: f.meta_description, body,
-    ogImage: ogImg, ogType: "video.other", jsonld: [video, crumbs],
+    urlPath, title: f.seo_title, description: f.meta_description, body,
+    ogImage: ogImg, ogType: "video.other", jsonld: [video, filmArticle, crumbs],
     extraHead: `<meta property="og:video:url" content="https://www.youtube.com/embed/${v.id}">\n<meta property="video:duration" content="${Math.round(v.duration)}">\n<meta property="video:release_date" content="${uploadIso(f)}">\n`,
   }));
 }
@@ -354,7 +393,7 @@ function simple(urlPath, { title, description, label, h1, html, after = "", noin
   const page = urlPath === "/author/jude-akpan/"
     ? { "@context": "https://schema.org", "@type": "ProfilePage", url: abs(urlPath), mainEntity: { "@type": "Person", name: site.owner, url: abs(urlPath), jobTitle: "Documentary creator", homeLocation: { "@type": "Place", name: site.city + ", Canada" }, sameAs: [site.youtubeChannel] } }
     : { "@context": "https://schema.org", "@type": urlPath === "/about/" ? "AboutPage" : urlPath === "/contact/" ? "ContactPage" : "WebPage", name: h1, description, url: abs(urlPath), isPartOf: { "@id": abs("/#website") }, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") } };
-  add(urlPath, layout({ urlPath, title, description, jsonld: noindex ? [] : [page, crumbs], extraHead: (noindex ? '<meta name="robots" content="noindex">\n' : "") + (refresh ? `<meta http-equiv="refresh" content="1; url=${esc(refresh)}">\n` : ""), body: `<div class="wrap narrow prose page-head">
+  add(urlPath, layout({ urlPath, title, description, noAds: noindex || !!refresh, jsonld: noindex ? [] : [page, crumbs], extraHead: (noindex ? '<meta name="robots" content="noindex">\n' : "") + (refresh ? `<meta http-equiv="refresh" content="1; url=${esc(refresh)}">\n` : ""), body: `<div class="wrap narrow prose page-head">
 <p class="label">${esc(label)}</p>
 <h1>${esc(h1)}</h1>
 ${html}
@@ -543,14 +582,15 @@ simple("/editorial-policy/", {
     ["mysteries", "mystery", "Mysteries", "Famous unanswered questions with evidence and legend kept apart, from Nikumaroro to the high Himalaya."],
     ["money", "money", "Money", "Housing, markets and the numbers behind the headlines, checked against the data."],
   ];
-  const hubBody = (name, blurb, list, r) => `<section class="wrap page-head"><p class="label">Topic shelf</p><h1>${name}</h1><p class="lede">${blurb}</p></section>
+  const hubBody = (name, blurb, list, topicGuides, r) => `<section class="wrap page-head"><p class="label">Topic shelf</p><h1>${name}</h1><p class="lede">${blurb}</p></section>
 <section class="wrap prose"><p>This shelf collects the Vibe with Judeo documentaries filed under ${name.toLowerCase()}, newest first. Every film page carries a written summary, chapter markers and a full source list, because these are stories where a single repeated detail can bend the whole record. Watch the film, then open the sources and check the claim that surprised you. Where a free <a href="${r}case-files/">Case File</a> exists, it collects the timeline, maps and conflicting accounts in one PDF.</p>
 <p>Read this shelf in any order. Newer films often revisit questions older ones raised, and the source lists show how the evidence has moved. If a story on this shelf is one of the biggest on the channel, its Case File goes further than the film can: full timeline, maps, and the points where accounts conflict, side by side. That is the heart of Vibe with Judeo. The film tells the story, and the record stays open beside it for anyone who wants to test it.</p>
 <p>Our <a href="${r}editorial-policy/">editorial policy</a> explains how sources are chosen, how uncertainty and recreations are labelled, and how corrections are published. Films are researched and narrated by <a href="${r}author/jude-akpan/">Jude Akpan</a> in Vancouver, Canada. When you finish this shelf, the other shelves are <a href="${r}topics/expeditions/">Expeditions</a>, <a href="${r}topics/disasters/">Disasters</a>, <a href="${r}topics/mysteries/">Mysteries</a> and <a href="${r}topics/money/">Money</a>, or browse the complete <a href="${r}films/">film archive</a>.</p></section>
 <section class="wrap"><div class="grid">${list.map((f) => card(r, f, "h2")).join("\n")}</div></section>
+${topicGuides.length ? `<section class="wrap related"><h2>Long-form ${name.toLowerCase()} guides</h2><div class="grid">${topicGuides.map((g) => `<a class="card" href="${r}guides/${g.slug}/"><span class="label">Guide · ${guideWords(g).toLocaleString()} words</span><h3 class="card-title">${esc(g.h1)}</h3><p>${esc(g.dek)}</p></a>`).join("\n")}</div></section>` : ""}
 <div class="wrap">${signup(r, { id: "hub-signup" })}</div>`;
   add("/topics/", layout({
-    urlPath: "/topics/", title: "Documentary Topics: Expeditions, Disasters, Mysteries, Money · Vibe with Judeo",
+    urlPath: "/topics/", title: "Documentary Topics: Expeditions, Disasters & Mysteries",
     description: "Browse Vibe with Judeo documentaries by topic shelf: expeditions, disasters, mysteries and money, each film with summary, chapters and sources.",
     body: `<section class="wrap page-head"><p class="label">Topics</p><h1>Browse by topic</h1><p class="lede">Four shelves, one rule: show the evidence and list the sources.</p></section>
 <section class="wrap prose"><p>Vibe with Judeo documentaries are organised into four topic shelves. <a href="expeditions/">Expeditions</a> follows people who walk, row and climb across continents and oceans. <a href="disasters/">Disasters</a> examines wrecks, floods and extreme weather through the investigations that followed. <a href="mysteries/">Mysteries</a> separates evidence from legend in famous unanswered questions. <a href="money/">Money</a> follows housing and markets through the numbers themselves. Each shelf page gathers its films newest first, and every film page includes a written summary, chapters and sources you can check.</p>
@@ -562,10 +602,11 @@ simple("/editorial-policy/", {
   }));
   for (const [slug, topic, name, blurb] of HUBS) {
     const list = publishedFilms.filter((f) => f.topics.includes(topic));
+    const topicGuides = guides.filter((g) => (g.topics || []).includes(topic));
     add(`/topics/${slug}/`, layout({
-      urlPath: `/topics/${slug}/`, title: `${name} Documentaries · Vibe with Judeo`,
-      description: `${blurb} Watch ${list.length} Vibe with Judeo ${name.toLowerCase()} films with summaries, chapters and sources.`,
-      body: hubBody(name, blurb, list, "../../"),
+      urlPath: `/topics/${slug}/`, title: `${name} Documentaries`,
+      description: `Watch ${list.length} Vibe with Judeo ${name.toLowerCase()} documentaries and long-form guides with full timelines, chapters and listed primary sources.`,
+      body: hubBody(name, blurb, list, topicGuides, "../../"),
       jsonld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: `${name} Documentaries`, url: abs(`/topics/${slug}/`), isPartOf: { "@id": abs("/#website") }, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") } },
         { "@context": "https://schema.org", "@type": "ItemList", itemListElement: list.map((f, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/films/${f.slug}/`), name: f.h1 })) },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Topics", item: abs("/topics/") }, { "@type": "ListItem", position: 3, name, item: abs(`/topics/${slug}/`) }] }],
@@ -601,8 +642,9 @@ simple("/editorial-policy/", {
 ${signup(rr, { id: "guide-signup" })}${shopBlock(rr)}</div>
 ${linked.length ? `<section class="wrap related"><h2>Watch the films</h2><div class="grid">${linked.map((f) => card(rr, f, "h3")).join("\n")}</div></section>` : ""}
 <section class="wrap related"><h2>More guides</h2><div class="grid">${guides.filter((o) => o !== g).slice(0, 3).map((o) => `<a class="card" href="../${o.slug}/"><span class="label">Guide</span><h3 class="card-title">${esc(o.h1)}</h3><p>${esc(o.dek)}</p></a>`).join("\n")}</div></section></article>`;
-    add(urlPath, layout({ urlPath, title: `${g.seo_title} · ${site.name}`, description: g.meta_description, body, ogType: "article",
-      jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: g.h1, description: g.meta_description, datePublished: g.date, dateModified: g.date, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") }, publisher: { "@type": "Organization", name: site.name, url: abs("/") }, mainEntityOfPage: abs(urlPath), inLanguage: "en" },
+    const guideOg = linked[0] ? abs(`/img/films/${linked[0].slug}-1280.jpg`) : abs("/img/brand/og-default.jpg");
+    add(urlPath, layout({ urlPath, title: g.seo_title, description: g.meta_description, body, ogType: "article", ogImage: guideOg,
+      jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: g.h1, description: fitDesc(g.meta_description), image: guideOg, datePublished: g.date, dateModified: g.date, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") }, publisher: { "@type": "Organization", name: site.name, url: abs("/"), logo: { "@type": "ImageObject", url: abs("/img/brand/icon-512.png") } }, mainEntityOfPage: abs(urlPath), inLanguage: "en" },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Guides", item: abs("/guides/") }, { "@type": "ListItem", position: 3, name: g.h1, item: abs(urlPath) }] }] }));
   }
 }

@@ -29,9 +29,19 @@ for (const file of html) {
   const rel = "/" + path.relative(DIST, file).replace(/index\.html$/, "");
 
   // head
-  if (!/<title>[^<]{10,}<\/title>/.test(src)) fail(file, "missing/short <title>");
+  const titleM = src.match(/<title>([^<]*)<\/title>/);
+  if (!titleM || titleM[1].length < 10) fail(file, "missing/short <title>");
+  const isNoindex = is404 || /name="robots"[^>]*content="noindex/i.test(src);
+  if (!isNoindex && titleM && titleM[1].length > 60) fail(file, `title too long (${titleM[1].length}c > 60): ${titleM[1]}`);
+  if (titleM && /(Vibe with Judeo).*?(Vibe with Judeo)/i.test(titleM[1])) fail(file, `duplicate brand in title: ${titleM[1]}`);
   const desc = src.match(/<meta name="description" content="([^"]*)"/);
   if (!desc || desc[1].length < 50) fail(file, "missing/short meta description");
+  if (!isNoindex && desc && desc[1].length > 160) fail(file, `meta description too long (${desc[1].length}c > 160)`);
+  // AdSense policy guard: ads only on indexable content pages, NEVER on 404/noindex/redirect pages
+  const hasAds = src.includes("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6956651563030013");
+  if (!isNoindex && !hasAds) fail(file, "indexable page missing AdSense script");
+  if (isNoindex && hasAds) fail(file, "noindex/404/redirect page must NOT load AdSense script");
+  if (/coming soon/i.test(strip(src))) fail(file, "placeholder 'coming soon' copy found");
   if (!is404) {
     const can = src.match(/<link rel="canonical" href="([^"]+)"/);
     if (!can) fail(file, "missing canonical");
@@ -104,7 +114,8 @@ for (const m of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 const filmDirs = fs.readdirSync(path.join(DIST, "films"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
 for (const d of filmDirs) { const p = fs.readFileSync(path.join(DIST, "films", d, "index.html"), "utf8"); if (!p.includes('<meta name="robots" content="noindex">') && !sm.includes(`${SITE_URL}/films/${d}/`)) errors.push(`sitemap: missing /films/${d}/`); }
-for (const f of ["robots.txt", "CNAME", "favicon.ico", "404.html"]) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
+for (const f of ["robots.txt", "CNAME", "favicon.ico", "404.html", "ads.txt"]) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
+if (fs.existsSync(path.join(DIST, "ads.txt")) && !fs.readFileSync(path.join(DIST, "ads.txt"), "utf8").includes("pub-6956651563030013")) errors.push("ads.txt missing publisher id");
 
 // video status
 for (const [id, where] of videoIds) {

@@ -24,7 +24,12 @@ def meta(vid):
     return {k: d.get(k) for k in KEEP}
 
 
-ids = [json.load(open(f))["id"] for f in sorted(glob.glob(os.path.join(ROOT, "content/films/*.json")))]
+ids = [
+    d["id"]
+    for f in sorted(glob.glob(os.path.join(ROOT, "content/films/*.json")))
+    for d in [json.load(open(f))]
+    if d.get("id") and d.get("status", "published") == "published"
+]
 rows = []
 for vid in ids:
     m = meta(vid)
