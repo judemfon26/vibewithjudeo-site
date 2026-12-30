@@ -35,6 +35,13 @@ const films = fs
   .sort((a, b) => ((b.yt?.timestamp) || 0) - ((a.yt?.timestamp) || 0));
 const allFilms = films; const publishedFilms = films.filter((f) => !f.unpublished);
 const bySlug = Object.fromEntries(publishedFilms.map((f) => [f.slug, f]));
+const guidesDir = path.join(ROOT, "content/guides");
+const guides = fs.existsSync(guidesDir) ? fs.readdirSync(guidesDir).filter((f) => f.endsWith(".json")).map((f) => {
+  const g = JSON.parse(fs.readFileSync(path.join(guidesDir, f), "utf8"));
+  if (`${g.slug}.json` !== f) throw new Error(`guide slug/file mismatch in ${f}`);
+  return g;
+}).sort((a, b) => (b.date || "").localeCompare(a.date || "")) : [];
+const guideWords = (g) => g.sections.reduce((n, s) => n + [...(s.paragraphs || []), ...(s.bullets || [])].join(" ").split(/\s+/).filter(Boolean).length, 0);
 
 // ---------- helpers ----------
 const esc = (s) =>
@@ -113,7 +120,7 @@ function layout({ urlPath, title, description, body, ogImage, ogType = "website"
   const r = "../".repeat(depth);
   const canonical = abs(urlPath);
   const img = ogImage || abs("/img/brand/og-default.jpg");
-  const nav = [["films/", "Films"], ["case-files/", "Case Files"], ["shop/", "Shop"], ["about/", "About"]]
+  const nav = [["films/", "Films"], ["guides/", "Guides"], ["case-files/", "Case Files"], ["newsletter/", "Newsletter"], ["shop/", "Shop"], ["about/", "About"]]
     .map(([h, t]) => `<a href="${r}${h}"${urlPath.startsWith("/" + h) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
 <html lang="en">
@@ -158,7 +165,7 @@ ${body}
 <footer class="site-footer"><div class="wrap">
 <div><a class="wordmark" href="${r || "./"}">Vibe with Judeo</a><p>Documentaries on real expeditions, disasters, mysteries and money. Made in ${esc(site.city)} by ${esc(site.owner)}.</p></div>
 <nav aria-label="Footer">
-<a href="${r}films/">All films</a><a href="${r}topics/">Topics</a><a href="${r}case-files/">Case Files</a><a href="${r}shop/">Shop</a><a href="${r}about/">About</a><a href="${r}author/jude-akpan/">Jude Akpan</a><a href="${r}editorial-policy/">Editorial policy</a><a href="${r}contact/">Contact</a><a href="${r}privacy/">Privacy</a><a href="${r}terms/">Terms</a><a href="${site.youtubeChannel}" rel="noopener">YouTube</a>
+<a href="${r}films/">All films</a><a href="${r}guides/">Guides</a><a href="${r}topics/">Topics</a><a href="${r}newsletter/">Newsletter</a><a href="${r}case-files/">Case Files</a><a href="${r}shop/">Shop</a><a href="${r}about/">About</a><a href="${r}author/jude-akpan/">Jude Akpan</a><a href="${r}editorial-policy/">Editorial policy</a><a href="${r}contact/">Contact</a><a href="${r}privacy/">Privacy</a><a href="${r}terms/">Terms</a><a href="${site.youtubeChannel}" rel="noopener">YouTube</a>
 </nav>
 <p class="small">© ${BUILD_DATE.slice(0, 4)} ${esc(site.name)} · <a href="mailto:${site.email}">${site.email}</a></p>
 </div></footer>
@@ -206,7 +213,7 @@ const add = (urlPath, html) => pages.push({ urlPath, html });
 <section class="wrap prose"><h2>Documentaries built to be checked</h2>
 <p>Most documentary channels ask you to trust the narration. Vibe with Judeo is built the other way around. Every film on this site comes with a written summary, chapter markers, and a source list you can open yourself, because the stories we cover are exactly the kind where details get repeated until they harden into myth. An explorer's route, a ship's last radio message, a glacier flood, a housing market: each one leaves a record, and the record is where we start.</p>
 <p>The channel covers four shelves. <a href="topics/expeditions/">Expeditions</a> follows people who walk, row and climb further than seems reasonable, from Karl Bushby's decades-long walk home to Ash Dykes in the Congo Basin. <a href="topics/disasters/">Disasters</a> looks at what actually happened when ships, glaciers and weather turned deadly, and what the investigations found afterwards. <a href="topics/mysteries/">Mysteries</a> takes the famous unanswered questions, including the search for Amelia Earhart at Nikumaroro, and separates evidence from legend. <a href="topics/money/">Money</a> follows the numbers behind the headlines, starting with Metro Vancouver's unsold condos.</p>
-<p>New films are researched, written and narrated by <a href="author/jude-akpan/">Jude Akpan</a> in Vancouver, Canada. Our <a href="editorial-policy/">editorial policy</a> explains how sources are chosen, how uncertainty is labelled, and how corrections are handled. If you want the research behind a film rather than just the film, the free <a href="case-files/">Case Files</a> PDFs collect the timeline, maps and conflicting accounts in one place. Start with the <a href="films/">full film archive</a>, or pick a shelf above and work through it.</p></section>
+<p>New films are researched, written and narrated by <a href="author/jude-akpan/">Jude Akpan</a> in Vancouver, Canada. Our <a href="editorial-policy/">editorial policy</a> explains how sources are chosen, how uncertainty is labelled, and how corrections are handled. If you want the research behind a film rather than just the film, the free <a href="case-files/">Case Files</a> PDFs collect the timeline, maps and conflicting accounts in one place. Read the <a href="guides/">guides behind the films</a>, join the <a href="newsletter/">weekly newsletter</a>, or start with the <a href="films/">full film archive</a>, or pick a shelf above and work through it.</p></section>
 <div class="wrap">${signup(r, { heading: "The Case Files", id: "home-signup" })}</div>
 <div class="wrap">${shopBlock(r)}</div>
 <div class="wrap">${subscribeBand()}</div>`;
@@ -407,6 +414,10 @@ simple("/shop/", {
 <p>The archive idea runs through every piece. Coordinates are stitched rather than printed loud, charts are redrawn from public survey data rather than copied, and colours are taken from paper, canvas and sea charts. Nothing carries a slogan you have to explain. The aim is clothing and prints that start a conversation only if you want one, and that still make sense years after the film that inspired them.</p>
 <p>Buying from the Judeo Archive directly funds research time, archive footage licences and the next expedition story. The shop is run on Fourthwall, which handles payment, printing, shipping and returns, so orders are covered by their buyer protections. Sizing, delivery times and return terms are listed on each product page in the shop. If anything arrives damaged or wrong, contact the shop first for a replacement or refund, and email us at <a href="mailto:${site.email}">${site.email}</a> if you get stuck.</p>
 <p>New capsules follow new films. The <a href="../case-files/">Case Files</a> are the free companion to the shop: read the research, watch the <a href="../films/">films</a>, and wear the coordinates if the story stays with you.</p>
+<h2>The capsule, piece by piece</h2>
+<p><strong>Coordinates tee.</strong> The last heard position, embroidered small over the chest. Quiet enough for daily wear, exact enough for anyone who knows the case. <strong>Chart Print, Plate I.</strong> The final leg redrawn from public survey data, printed for the wall with the route, the island and the line that still gets argued about. <strong>Field hoodie and knitwear.</strong> Heavy, plain, archive colours, made for cold mornings and long reads. <strong>Cap and beanie.</strong> Small archive marks, no slogans. <strong>Desk mat and tote.</strong> The chart under your keyboard and the case files on your shoulder.</p>
+<h2>How buying helps</h2>
+<p>The Judeo Archive is the most direct way to fund Vibe with Judeo. Shop revenue pays for research time, archive footage licences, map work and the free <a href="../case-files/">Case Files</a> and <a href="../guides/">guides</a> on this site. It sits alongside YouTube revenue, site advertising and disclosed sponsorships, none of which choose topics or approve conclusions, as set out in our <a href="../editorial-policy/">editorial policy</a>. Future capsules follow future films, so the shelf grows with the archive. Join the <a href="../newsletter/">newsletter</a> to hear about a new capsule when its film lands, and browse the <a href="../films/">films</a> that inspired this one.</p>
 <p><a class="btn" href="${site.shopUrl}" rel="noopener">Visit the shop</a></p>`,
 });
 
@@ -561,6 +572,60 @@ simple("/editorial-policy/", {
     }));
   }
 }
+
+
+// Guides / articles
+{
+  const r = "../";
+  add("/guides/", layout({
+    urlPath: "/guides/", title: "Documentary Guides and Articles · Vibe with Judeo",
+    description: "Long-form guides behind the Vibe with Judeo documentaries: evidence, timelines, maps and sources for expeditions, disasters, mysteries and money stories.",
+    body: `<section class="wrap page-head"><p class="label">Guides</p><h1>Guides behind the films</h1><p class="lede">Long-form articles that go deeper than a single film: the evidence, the timeline, where sources disagree, and what to read next.</p></section>
+<section class="wrap prose"><p>Every Vibe with Judeo film starts as research, and some stories deserve more room than narration allows. These guides collect that research in readable form. Each one is linked to the films it supports, lists its sources, and follows the same <a href="../editorial-policy/">editorial policy</a> as the channel: primary records first, uncertainty labelled, corrections published. Read a guide before a film for context, or after it to test what you just watched against the record.</p>
+<p>Guides are organised around the channel shelves: <a href="../topics/expeditions/">expeditions</a>, <a href="../topics/disasters/">disasters</a>, <a href="../topics/mysteries/">mysteries</a> and <a href="../topics/money/">money</a>. For the deepest stories, the free <a href="../case-files/">Case Files</a> PDFs add maps and full timelines, and the <a href="../newsletter/">weekly newsletter</a> tells you when a new film and guide land.</p></section>
+<section class="wrap"><div class="grid">${guides.map((g) => `<a class="card" href="${g.slug}/"><span class="label">Guide · ${guideWords(g).toLocaleString()} words</span><h2 class="card-title">${esc(g.h1)}</h2><p>${esc(g.dek)}</p></a>`).join("\n")}</div></section>
+<div class="wrap">${signup(r, { id: "guides-signup" })}</div>`,
+    jsonld: [{ "@context": "https://schema.org", "@type": "CollectionPage", name: "Documentary Guides", url: abs("/guides/"), isPartOf: { "@id": abs("/#website") } },
+      { "@context": "https://schema.org", "@type": "ItemList", itemListElement: guides.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/guides/${g.slug}/`), name: g.h1 })) },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Guides", item: abs("/guides/") }] }],
+  }));
+  for (const g of guides) {
+    const rr = "../../"; const urlPath = `/guides/${g.slug}/`;
+    const linked = (g.films || []).map((slug) => bySlug[slug]).filter(Boolean);
+    const sections = g.sections.map((sec) => `<h2>${esc(sec.heading)}</h2>\n${(sec.paragraphs || []).map((x) => `<p>${esc(x)}</p>`).join("\n")}${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`).join("\n");
+    const body = `<article><div class="wrap narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="${rr}">Home</a> <span aria-hidden="true">/</span> <a href="${rr}guides/">Guides</a></nav>
+<p class="label">Guide · ${guideWords(g).toLocaleString()} words</p><h1>${esc(g.h1)}</h1><p class="dek">${esc(g.dek)}</p>
+<p class="small">By <a href="${rr}author/jude-akpan/">Jude Akpan</a> · <a href="${rr}editorial-policy/">How we source our work</a> · <a href="${rr}newsletter/">Weekly newsletter</a></p>
+<div class="writeup">${sections}</div>
+<section class="sources"><h2>Sources and further reading</h2><ul>${(g.sources || []).map((x) => x.url ? `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a></li>` : `<li>${esc(x.label)}</li>`).join("")}</ul></section>
+${signup(rr, { id: "guide-signup" })}${shopBlock(rr)}</div>
+${linked.length ? `<section class="wrap related"><h2>Watch the films</h2><div class="grid">${linked.map((f) => card(rr, f, "h3")).join("\n")}</div></section>` : ""}
+<section class="wrap related"><h2>More guides</h2><div class="grid">${guides.filter((o) => o !== g).slice(0, 3).map((o) => `<a class="card" href="../${o.slug}/"><span class="label">Guide</span><h3 class="card-title">${esc(o.h1)}</h3><p>${esc(o.dek)}</p></a>`).join("\n")}</div></section></article>`;
+    add(urlPath, layout({ urlPath, title: `${g.seo_title} · ${site.name}`, description: g.meta_description, body, ogType: "article",
+      jsonld: [{ "@context": "https://schema.org", "@type": "Article", headline: g.h1, description: g.meta_description, datePublished: g.date, dateModified: g.date, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") }, publisher: { "@type": "Organization", name: site.name, url: abs("/") }, mainEntityOfPage: abs(urlPath), inLanguage: "en" },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Guides", item: abs("/guides/") }, { "@type": "ListItem", position: 3, name: g.h1, item: abs(urlPath) }] }] }));
+  }
+}
+
+// Newsletter landing
+simple("/newsletter/", {
+  title: "Weekly Newsletter and Free Case Files · Vibe with Judeo",
+  description: "Join the Vibe with Judeo weekly newsletter: new documentary alerts, free Case Files PDFs, guides and source notes. Free, double opt-in, unsubscribe any time.",
+  label: "Newsletter · free",
+  h1: "The weekly Case Files email",
+  html: `<p class="lede">One short email a week when a new film is out, plus the free Case Files PDFs behind our biggest documentaries.</p>
+<h2>What you get</h2>
+<ul>
+<li><strong>New film alerts</strong> with the story, the runtime and the guide that goes with it.</li>
+<li><strong>Free Case Files</strong>: timelines, maps, conflicting accounts and every source, as PDFs you keep.</li>
+<li><strong>Source notes</strong> when new evidence moves a story we have already covered.</li>
+<li><strong>Corrections</strong> in the open, the same standard as our <a href="../editorial-policy/">editorial policy</a>.</li>
+</ul>
+<p>The newsletter is the owned channel behind the channel. YouTube decides what the feed shows; email reaches you directly. It is written by <a href="../author/jude-akpan/">Jude Akpan</a>, sent through Kit, and never sold or shared. Sign up below, confirm your address in the message we send, and the case files are yours. Tick the weekly box for the weekly note; leave it unticked for case files only. Every email carries a one-click unsubscribe link, and the <a href="../privacy/">privacy notice</a> explains exactly what is stored and why.</p>
+${signup("../", { heading: "Join the newsletter", id: "nl-signup" })}
+<h2>Start reading now</h2>
+<p>While the first email is on its way, browse the <a href="../guides/">guides</a>, the <a href="../films/">film archive</a> and the four topic shelves: <a href="../topics/expeditions/">expeditions</a>, <a href="../topics/disasters/">disasters</a>, <a href="../topics/mysteries/">mysteries</a> and <a href="../topics/money/">money</a>. The <a href="../case-files/">Case Files shelf</a> lists every free PDF, and the <a href="../shop/">Judeo Archive</a> turns the same research into clothing and prints that fund the next film.</p>`,
+});
 
 // End-screen code words (vwj-doc-standard §17): vibewithjudeo.com/<code>/ forwards to the film's free Kit case-file page.
 // noindex (so not in the sitemap); the same file is always linked on the video's description line 1, so nothing is gated behind watching.
