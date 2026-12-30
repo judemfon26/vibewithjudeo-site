@@ -1,0 +1,70 @@
+{
+  "id": "N2ULPI01aOg",
+  "slug": "ss-richard-montgomery-explosives",
+  "h1": "SS Richard Montgomery: Why Britain Never Removed the Explosives",
+  "seo_title": "SS Richard Montgomery: 1,400 Tons of Bombs in the Thames",
+  "meta_description": "In September 2026 divers cut the masts off WWII wreck SS Richard Montgomery off Sheerness—yet 1,400 tons of bombs remain inside. Surveys and risks.",
+  "dek": "Between 15 and 30 September 2026, divers finally cut away the three steel masts of the SS Richard Montgomery in the Thames Estuary. Underneath, roughly 1,400 tons of wartime explosives still lie 1.5 miles from Sheerness.",
+  "sections": [
+    {
+      "heading": "August 1944: a Liberty ship breaks its back off Sheerness",
+      "paragraphs": [
+        "Built in Jacksonville, Florida in 1943 as one of more than 2,700 mass-produced American Liberty ships, the SS Richard Montgomery crossed the Atlantic in Convoy HX 301 during the summer of 1944 carrying more than 6,000 tons of wartime munitions destined for Allied forces in France. Anchored in the Thames Estuary to await a Channel convoy to Cherbourg, she dragged anchor on a falling tide on 20 August 1944 and settled onto a sandbank just 1.5 miles off the Kent town of Sheerness.",
+        "Within hours, hull plates began cracking across the sandbank crest. Stevedores rushed aboard three days later to unload the cargo, working desperately even as the forward holds flooded and the ship broke her back by 8 September. Salvage halted on 25 September after roughly half the munitions had been cleared. Almost everything inside the three forward holds stayed underwater—where, according to a landmark 2000 UK government report, nearly 300 two-thousand-pound bombs and roughly 4,000 one-thousand-pound bombs remain, totalling an estimated 1,400 tons of net explosive quantity (counting only the explosive filling, not the heavy steel casings)."
+      ]
+    },
+    {
+      "heading": "1970 worst-case estimates vs 2026 blast modelling",
+      "paragraphs": [
+        "How dangerous is a mass of submerged 1944 bombs? The debate spans two very different government assessments. A famous 1970 study, as reported by the BBC, modelled a catastrophic mass detonation sending a column of water, mud and munitions roughly 300 metres wide and 3,000 metres into the sky, alongside a wave sweeping toward Sheerness. Britain had already seen a wartime munitions wreck blow unexpectedly in 1967, when the Polish-owned Kielce exploded during salvage off Folkestone, shaking windows miles inland.",
+        "Yet in a House of Commons debate on 21 April 2026, ministers described updated 2026 blast modelling and reiterated the government's long-standing official assessment: the risk of a major explosion remains 'remote.' Because of that uncertainty—and because disturbing corroded fuses inside a crumbling hull could trigger the very blast everyone fears—Britain's official policy since the 1940s has stayed consistent: watch it closely, enforce a statutory danger-wreck exclusion zone (SI 1973/1690) and restricted airspace, and do not touch the cargo."
+      ]
+    },
+    {
+      "heading": "Sixteen days in September 2026: why the masts had to go",
+      "paragraphs": [
+        "For 82 years, the wreck's three steel cargo masts—each roughly 25 metres tall according to KentOnline—protruded above the Thames as an eerie landmark. Annual Maritime and Coastguard Agency multibeam sonar surveys between 2022 and 2025 showed continuing structural deterioration, however, raising a specific hazard: if an ageing mast collapsed under storm loads onto the fragile forward deck plating, the impact could disturb the munitions below.",
+        "Between 15 and 30 September 2026, under a £9.5 million government contract, specialist divers guided by live sonar used low-vibration diamond wire saws to sever all three masts cleanly from hull steel the project leader described as paper-thin in places. The removed masts were bound for conservation at the Historic Dockyard Chatham so visitors could see them up close."
+      ]
+    },
+    {
+      "heading": "What is still down there",
+      "paragraphs": [
+        "Cutting the masts removed an immediate mechanical threat, not the cargo itself. The estimated 1,400 tons of net explosive material remain entombed inside the broken forward holds beneath the mud of the Thames Estuary, watched by regular MCA sonar surveys and Peel Ports notices to mariners.",
+        "For the first time in eight decades, Britain touched the Richard Montgomery—deliberately, slowly, and only to take weight off its rotting steel. The next annual survey will show how the hull settled without its masts. You can also grab the free 11-page SS Richard Montgomery Case File PDF on our Case Files shelf for the hold-by-hold cargo estimate, satellite imagery and full parliamentary record."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "UK Maritime and Coastguard Agency: SS Richard Montgomery Information & Annual Survey Reports",
+      "url": "https://www.gov.uk/government/publications/the-ss-richard-montgomery-information-and-survey-reports"
+    },
+    {
+      "label": "UK Government Press Release: Safe Removal of Masts from SS Richard Montgomery (Jul 2026)",
+      "url": "https://www.gov.uk/government/news/safe-removal-of-masts-from-historic-wwii-shipwreck-carrying-wartime-explosives-begins"
+    },
+    {
+      "label": "Hansard, House of Commons: SS Richard Montgomery Masts Debate (21 Apr 2026)",
+      "url": "https://hansard.parliament.uk/commons/2026-04-21/debates/B77998A2-DE0D-4BE8-A5F1-A00DD4A782F8/SSRichardMontgomeryMasts"
+    },
+    {
+      "label": "UK Legislation: Protection of Wrecks (Designation No. 2) Order 1973 (SI 1973/1690)",
+      "url": "https://www.legislation.gov.uk/uksi/1973/1690/made"
+    },
+    {
+      "label": "MCA Survey Report (Nov 2000, incl. munitions estimate & Kielce appendix)",
+      "url": "https://assets.publishing.service.gov.uk/media/5df10b40ed915d15f5b25b70/2000_survey_report_montgomery.pdf"
+    }
+  ],
+  "topics": [
+    "disaster",
+    "ocean",
+    "history"
+  ],
+  "related_hint": [
+    "edmund-fitzgerald-life-insurance",
+    "titanic-wreck-2026",
+    "pearl-harbor-trapped-below-decks"
+  ]
+}

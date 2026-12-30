@@ -413,7 +413,7 @@ simple("/case-files/", {
 <li>Where the accounts conflict, side by side, so you can weigh them yourself.</li>
 <li>The source list, with links, so you can follow any thread further.</li>
 </ul>
-<p>The first file on the shelf is the Amelia Earhart case, which goes with our two films on the search at Nikumaroro: <a href="../films/amelia-earhart-nikumaroro-lagoon-evidence/">the evidence for the lagoon</a> and <a href="../films/amelia-earhart-taraia-object-expedition/">what the expedition found</a>. More are added as new films come out.</p>
+<p>Our shelf already holds four free PDFs tied to flagship films on the channel: <a href="../films/amelia-earhart-nikumaroro-lagoon-evidence/">Amelia Earhart at Nikumaroro</a> and <a href="../films/amelia-earhart-taraia-object-expedition/">the Taraia Object expedition</a>, <a href="../films/edmund-fitzgerald-life-insurance/">the Edmund Fitzgerald</a>, <a href="../films/ss-richard-montgomery-explosives/">the SS Richard Montgomery</a>, and <a href="../films/titanic-wreck-2026/">the Titanic wreck</a>. More are added as new films come out.</p>
 <h2>How it works</h2>
 <p>Enter your email below. We send a short message asking you to confirm it; once you do, the case files are yours. Tick the box if you also want the weekly Case Files email when a new film is out. You can unsubscribe from any email in one click.</p>
 ${signup("../", { heading: "Send me the case files", id: "cf-signup" })}
@@ -433,9 +433,9 @@ simple("/case-files/confirmed/", {
   html: `<p class="lede">Thanks for confirming your email. Every free case file we have published is below. Tap one to open the PDF, then save it to keep it.</p>
 <ul>
 <li><a href="../pdf/casefile-amelia-earhart.pdf">Amelia Earhart and the Taraia Object</a> (PDF, 11 pages). Goes with <a href="../../films/amelia-earhart-nikumaroro-lagoon-evidence/">the evidence for the lagoon</a> and <a href="../../films/amelia-earhart-taraia-object-expedition/">what the expedition found</a>.</li>
-<li><a href="../pdf/casefile-edmund-fitzgerald.pdf">The Edmund Fitzgerald</a> (PDF, 12 pages).</li>
-<li><a href="../pdf/casefile-ss-richard-montgomery.pdf">The SS Richard Montgomery</a> (PDF, 11 pages).</li>
-<li><a href="../pdf/casefile-titanic-ru.pdf" hreflang="ru">The Titanic, in Russian</a> (PDF, 11 pages).</li>
+<li><a href="../pdf/casefile-edmund-fitzgerald.pdf">The Edmund Fitzgerald</a> (PDF, 12 pages). Goes with <a href="../../films/edmund-fitzgerald-life-insurance/">The Edmund Fitzgerald: Three Suspects and the Life Insurance Trail</a>.</li>
+<li><a href="../pdf/casefile-ss-richard-montgomery.pdf">The SS Richard Montgomery</a> (PDF, 11 pages). Goes with <a href="../../films/ss-richard-montgomery-explosives/">SS Richard Montgomery: Why Britain Never Removed the Explosives</a>.</li>
+<li><a href="../pdf/casefile-titanic-ru.pdf" hreflang="ru">The Titanic, in Russian</a> (PDF, 11 pages). Goes with <a href="../../films/titanic-wreck-2026/">What's Left of the Titanic Wreck in 2026</a>.</li>
 </ul>
 <p>New case files are added as new films come out. If you ticked the weekly box, we'll email you when one is ready; if not, check this shelf any time at <a href="../">vibewithjudeo.com/case-files</a>.</p>
 <p class="small">Didn't mean to sign up? Every email from us has a one-click unsubscribe link. Read the <a href="${site.caseFilesPrivacyUrl}" rel="noopener">Case Files privacy notice</a>.</p>`,

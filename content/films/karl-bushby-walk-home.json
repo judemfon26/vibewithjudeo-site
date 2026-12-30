@@ -34,22 +34,75 @@
     }
   ],
   "sources": [
-    {"label": "Karl Bushby: The Longest Journey Home (official site)", "url": "https://karlbushby.world/story"},
-    {"label": "BBC News: Who is Karl Bushby and why is he walking around the world? (20 Jun 2026)", "url": "https://www.bbc.com/news/articles/cp8rd3n80j4o"},
-    {"label": "BBC News: Karl Bushby completes English Channel swim (6 Oct 2026)", "url": "https://www.bbc.com/news/articles/cxddv8q9pvrzo"},
-    {"label": "BBC News: Global walker refused access to Channel Tunnel (16 Jun 2026)", "url": "https://www.bbc.com/news/articles/c2dyexegry6o"},
-    {"label": "BBC News: Round-the-world walker swims across Caspian Sea (19 Oct 2024)", "url": "https://www.bbc.com/news/articles/c8rdzy01z1yo"},
-    {"label": "BBC News: Epic explorer crosses frozen sea (3 Apr 2006)", "url": "http://news.bbc.co.uk/1/hi/england/humber/4872348.stm"},
-    {"label": "The Guardian: Russia lifts ban on British trekker (5 May 2006)", "url": "https://www.theguardian.com/uk/2006/may/05/russia.world1"},
-    {"label": "AP via The Spokesman-Review: Adventurers held by Russians after crossing Bering Strait (5 Apr 2006)", "url": "https://www.spokesman.com/stories/2006/apr/05/adventurers-held-by-russians-after-crossing/"},
-    {"label": "AFP via The Standard: After 50,000 km, British round-the-world walker faces final hurdle (25 Sep 2026)", "url": "https://www.thestandard.com.hk/world/article/343869/After-50000-km-British-round-the-world-walker-faces-final-hurdle"},
-    {"label": "ITV News Calendar: Karl Bushby back in UK 28 years later (Oct 2026)", "url": "https://www.itv.com/news/calendar/2026-10-06/man-who-set-out-to-walk-globe-arrived-back-in-uk-28-years-later"},
-    {"label": "ExplorersWeb: Karl Bushby is back in the UK after swimming the Channel (6 Oct 2026)", "url": "https://explorersweb.com/karl-bushby-is-back-in-the-uk-after-swimming-the-channel/"},
-    {"label": "Washington Post via Stars and Stripes (6 Dec 2025)", "url": "https://www.stripes.com/theaters/europe/2025-12-06/british-army-veteran-20001754.html"},
-    {"label": "Outside: Karl Bushby Is Sick of Walking Around the World (15 May 2015)", "url": "https://www.outsideonline.com/culture/books-media/karl-bushby-questions-his-decision-walk-around-world/"},
-    {"label": "Far Out: Werner Herzog to make documentary on Karl Bushby (22 Sep 2026)", "url": "https://faroutmagazine.co.uk/werner-herzog-documentary-karl-bushby-28-year-walk-began-in-1998/"},
-    {"label": "Karl Bushby, Giant Steps (2005)", "url": null}
+    {
+      "label": "Karl Bushby: The Longest Journey Home (official site)",
+      "url": "https://karlbushby.world/story"
+    },
+    {
+      "label": "BBC News: Who is Karl Bushby and why is he walking around the world? (20 Jun 2026)",
+      "url": "https://www.bbc.com/news/articles/cp8rd3n80j4o"
+    },
+    {
+      "label": "BBC News: Karl Bushby completes English Channel swim (6 Oct 2026)",
+      "url": "https://www.bbc.com/news/articles/cxddv8q9pvrzo"
+    },
+    {
+      "label": "BBC News: Global walker refused access to Channel Tunnel (16 Jun 2026)",
+      "url": "https://www.bbc.com/news/articles/c2dyexegry6o"
+    },
+    {
+      "label": "BBC News: Round-the-world walker swims across Caspian Sea (19 Oct 2024)",
+      "url": "https://www.bbc.com/news/articles/c8rdzy01z1yo"
+    },
+    {
+      "label": "BBC News: Epic explorer crosses frozen sea (3 Apr 2006)",
+      "url": "http://news.bbc.co.uk/1/hi/england/humber/4872348.stm"
+    },
+    {
+      "label": "The Guardian: Russia lifts ban on British trekker (5 May 2006)",
+      "url": "https://www.theguardian.com/uk/2006/may/05/russia.world1"
+    },
+    {
+      "label": "AP via The Spokesman-Review: Adventurers held by Russians after crossing Bering Strait (5 Apr 2006)",
+      "url": "https://www.spokesman.com/stories/2006/apr/05/adventurers-held-by-russians-after-crossing/"
+    },
+    {
+      "label": "AFP via The Standard: After 50,000 km, British round-the-world walker faces final hurdle (25 Sep 2026)",
+      "url": "https://www.thestandard.com.hk/world/article/343869/After-50000-km-British-round-the-world-walker-faces-final-hurdle"
+    },
+    {
+      "label": "ITV News Calendar: Karl Bushby back in UK 28 years later (Oct 2026)",
+      "url": "https://www.itv.com/news/calendar/2026-10-06/man-who-set-out-to-walk-globe-arrived-back-in-uk-28-years-later"
+    },
+    {
+      "label": "ExplorersWeb: Karl Bushby is back in the UK after swimming the Channel (6 Oct 2026)",
+      "url": "https://explorersweb.com/karl-bushby-is-back-in-the-uk-after-swimming-the-channel/"
+    },
+    {
+      "label": "Washington Post via Stars and Stripes (6 Dec 2025)",
+      "url": "https://www.stripes.com/theaters/europe/2025-12-06/british-army-veteran-20001754.html"
+    },
+    {
+      "label": "Outside: Karl Bushby Is Sick of Walking Around the World (15 May 2015)",
+      "url": "https://www.outsideonline.com/culture/books-media/karl-bushby-questions-his-decision-walk-around-world/"
+    },
+    {
+      "label": "Far Out: Werner Herzog to make documentary on Karl Bushby (22 Sep 2026)",
+      "url": "https://faroutmagazine.co.uk/werner-herzog-documentary-karl-bushby-28-year-walk-began-in-1998/"
+    },
+    {
+      "label": "Karl Bushby, Giant Steps (2005)",
+      "url": null
+    }
   ],
-  "topics": ["expedition", "people"],
-  "related_hint": ["dave-bell-peru-to-kenya-row", "who-is-ash-dykes", "ash-dykes-congo-sangha-river"]
+  "topics": [
+    "expedition",
+    "people"
+  ],
+  "related_hint": [
+    "karl-bushby-finally-home",
+    "dave-bell-peru-to-kenya-row",
+    "who-is-ash-dykes",
+    "ash-dykes-congo-sangha-river"
+  ]
 }

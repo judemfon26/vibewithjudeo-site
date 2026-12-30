@@ -1,0 +1,70 @@
+{
+  "id": "B7tB_Uo9dlo",
+  "slug": "mary-celeste-10-people-no-bodies",
+  "h1": "Mary Celeste: 10 People, No Bodies, Seven Theories Tested",
+  "seo_title": "Mary Celeste: 10 People, No Bodies | Theories Tested",
+  "meta_description": "Found adrift in the Atlantic on 4 December 1872 with ten people vanished, the Mary Celeste left sworn Gibraltar testimony. Seven theories tested against it.",
+  "dek": "On 4 December 1872 the brigantine Mary Celeste was found sailing unmanned in the open Atlantic. Ten people vanished, and the sworn Gibraltar court record dismantles most of the legend.",
+  "sections": [
+    {
+      "heading": "What Oliver Deveau actually found on deck",
+      "paragraphs": [
+        "On 4 December 1872—logged as 5 December by sea-day convention aboard the approaching brigantine Dei Gratia—first mate Oliver Deveau rowed across the Atlantic swell to board a vessel sailing erratically with no one at the wheel. The ship was the Mary Celeste, which had departed New York four weeks earlier bound for Genoa with 1,700 barrels of industrial alcohol and ten people on her crew list: Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter Sophia, and seven crew. Not one of the ten was ever seen again.",
+        "Deveau's sworn testimony before the Vice-Admiralty Court at Gibraltar cuts straight through a century of myth. There was no steaming pot of tea on the table—a detail invented in a 1931 magazine article and absent from the court record. The single ship's boat that belonged lashed across the main hatch was gone, along with the chronometer, sextant and ship's papers. Yet personal belongings remained untouched: the captain's clothes, children's toys, crew boots, oilskins and pipes. Deveau measured three and a half feet of water in the hold, sounded the pumps, and testified that the hull leaked only about an inch in twenty-four hours—seaworthy and almost new."
+      ]
+    },
+    {
+      "heading": "Gibraltar, fraud suspicions, and what the court left undecided",
+      "paragraphs": [
+        "Deveau and two men sailed the Mary Celeste roughly 380 nautical miles straight-line from her last slate entry near Santa Maria in the Azores—published accounts cite distances from 400 to 740 miles depending on course—arriving at Gibraltar on 13 December to claim salvage. There, the Attorney General, Frederick Solly-Flood, suspected foul play: either a drunken mutiny by the crew or an insurance and salvage conspiracy between Captain Briggs and Captain David Morehouse of the Dei Gratia, whose vessels had sailed from New York eight days apart.",
+        "The physical tests refused to cooperate. A Gibraltar analyst, Dr Patron, found no blood on the captain's sword or deck stains. A diver inspected the hull and found no sign of collision, and a U.S. Navy captain concluded the shallow notches near the bow were ordinary splinters rather than axe marks. In March 1873 the Vice-Admiralty Court awarded £1,700 in salvage—roughly a fifth of the combined ship and cargo value by one reckoning—and ruled on no cause for the abandonment. Every explanation ever offered since remains a theory, not a court finding."
+      ]
+    },
+    {
+      "heading": "Testing the sea against the cargo",
+      "paragraphs": [
+        "Piracy collapses quickly against the American consul's inventory of untouched valuables and a 1941 U.S. National Archives check confirming no piracy along that Atlantic lane. Arthur Conan Doyle's sensational 1884 short story 'J. Habakuk Jephson's Statement' turned the case into pop-culture folklore—and even misspelled the ship as 'Marie Celeste'—while sea-monster, waterspout and seaquake theories lack any contemporaneous evidence; a 1940 check of Azores weather registers and newspapers recorded no earthquake during those days.",
+        "Two grounded maritime theories survive serious scrutiny. The first focuses on the 1,700 barrels of alcohol, nine of which were later found empty. In the 1930s, Briggs's cousin Dr Oliver Cobb suggested vapour fumes built up inside the hold and caused a sudden flash or pressure pop that terrified Briggs into ordering everyone into the yawl boat—a scenario explored in a 2006 UCL butane demonstration and a 2026 Manchester television experiment, though neither replicated alcohol vapour under 1872 hold conditions with published measurements. The simpler alternative points to the pumps: Deveau noted one pump had been dismantled to sound the hold, and a captain misled into thinking a heavily laden ship was taking on water fast in rough weather might order a temporary retreat into the boat, only for a parted towline to carry the Mary Celeste away."
+      ]
+    },
+    {
+      "heading": "After Gibraltar and the disputed Haiti wreck",
+      "paragraphs": [
+        "The Mary Celeste returned to trade under new owners until 1885, when her final captain deliberately ran her onto the Rochelois Reef off Haiti in an unsuccessful insurance fraud. In 2001, an expedition announced by NUMA claimed to have identified her timbers on that reef, but subsequent tree-ring analysis by dendrochronologist Scott St George dated the outer rings of sampled timbers to 1894—nine years after the ship was wrecked—leaving the identification contested.",
+        "What survives intact is the Gibraltar testimony printed in Charles Fay's 1942 Peabody Museum volume. Read plainly, it describes a sudden, orderly evacuation with navigation tools in hand and coats left behind—a split-second decision made at sea by ten people who never got the chance to explain it."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "C. E. Fay: Mary Celeste: The Odyssey of an Abandoned Ship (Peabody Museum, 1942, via Archive.org)",
+      "url": "https://archive.org/details/marycelesteodyss00fayc"
+    },
+    {
+      "label": "Royal Museums Greenwich: The Mystery of the Mary Celeste",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste"
+    },
+    {
+      "label": "Smithsonian Magazine: Abandoned Ship — The Mary Celeste",
+      "url": "https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/"
+    },
+    {
+      "label": "University College London: 2006 Mary Celeste Vapour Experiment",
+      "url": "https://www.ucl.ac.uk/news/2006/may/solved-mystery-mary-celeste"
+    },
+    {
+      "label": "NUMA: The Mary Celeste Expedition Archive",
+      "url": "https://numa.net/2024/04/the-curse-of-the-mary-celeste/"
+    }
+  ],
+  "topics": [
+    "mystery",
+    "ocean",
+    "history"
+  ],
+  "related_hint": [
+    "edmund-fitzgerald-life-insurance",
+    "titanic-wreck-2026",
+    "ss-richard-montgomery-explosives"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "ceOMnPXTL8g",
+  "slug": "edmund-fitzgerald-life-insurance",
+  "h1": "The Edmund Fitzgerald: Three Suspects and the Life Insurance Trail",
+  "seo_title": "Edmund Fitzgerald: 3 Suspects & Life Insurance Trail",
+  "meta_description": "The SS Edmund Fitzgerald sank in Lake Superior on 10 November 1975 with 29 crew. The Coast Guard vs NTSB split, the $817,920 cap and Ontario's law.",
+  "dek": "On 10 November 1975 the 729-foot ore carrier SS Edmund Fitzgerald vanished in Lake Superior with all 29 crew and no distress call. Fifty-one years later, federal agencies still disagree on what sank her—and the money trail runs straight to a life insurance company.",
+  "sections": [
+    {
+      "heading": "Sixty-eight clamps and a split federal verdict",
+      "paragraphs": [
+        "Five hundred and thirty feet down on the floor of Lake Superior—roughly two hundred feet shallower than the ship itself was long—lies the broken hull of the SS Edmund Fitzgerald. On 10 November 1975, caught in a ferocious autumn gale, the 729-foot Great Lakes ore carrier vanished from radar without ever sending a mayday, taking all 29 crewmen down with her. Half a century later, no single cause is universally accepted; instead, the official record leaves three competing suspects: the hatches, the shoal, and the waves.",
+        "In the spring of 1976, the U.S. Navy's unmanned submersible CURV III completed twelve dives to the wreck. Its cameras showed something striking along hatch number five: out of sixteen consecutive steel clamps meant to seal the massive cargo cover—each of the 21 hatches carried 68 clamps—fourteen were undamaged and sitting open. In 1977, the U.S. Coast Guard Marine Board of Investigation named flooding through ineffective hatch closures as the 'most probable cause.' Yet the shipowners' association rejected that conclusion, arguing an experienced master like Captain Ernest McSorley would never have sailed into a storm with unsecured hatches, and in 1978 the National Transportation Safety Board split 3–1, blaming sudden hatch collapse while member Philip Hogue filed a sharp dissent arguing the ship had struck a shoal first."
+      ]
+    },
+    {
+      "heading": "Half past three, Caribou Island, and the worst seas",
+      "paragraphs": [
+        "The radio record preserved by the trailing freighter Arthur M. Anderson shows something had already gone wrong hours before the end. Around 3:30 p.m., shortly after passing near the six-fathom shoals north of Caribou Island—closer than Anderson's Captain Bernie Cooper wanted his own vessel to run—McSorley radioed that the Fitzgerald had lost two vent covers, suffered fence-rail damage, and developed a list, with both pumps running. A 1976 Canadian hydrographic re-survey ordered at the Coast Guard's request found deep water at the exact U.S.-charted spot Cooper named, while locating shallower shoals roughly a mile farther east—data the Coast Guard and NTSB read in opposite ways.",
+        "Meanwhile, the storm far outstripped the forecast of 8-to-16-foot waves. The Anderson logged waves up to 25 feet, and a 2006 NOAA and National Weather Service meteorological reconstruction published in the Bulletin of the American Meteorological Society confirmed conditions capable of producing rogue waves exceeding 35 feet. At 7:10 p.m., McSorley spoke the last words ever heard from the Fitzgerald: 'We are holding our own.' Minutes later she vanished from radar. The Coast Guard summed up the end in a single line: she dove into a wall of water and never recovered."
+      ]
+    },
+    {
+      "heading": "The life insurance company and the $817,920 liability cap",
+      "paragraphs": [
+        "Beneath the maritime mystery sits a rarely told financial story. Though Cleveland-based Oglebay Norton Company operated the Fitzgerald, it did not own her. The ship belonged to the Northwestern Mutual Life Insurance Company, which had invested $8.4 million to build the record-setting freighter in 1958 and named her after its own president. Every causal theory therefore carried real legal and financial weight.",
+        "While investigators were still debating clamps and shoals, two widows filed lawsuits seeking $1.5 million and $2.1 million in published accounts of the litigation. Oglebay Norton petitioned a federal court under 19th-century maritime limitation law to cap its liability to all families combined at $60 per gross ton—simple arithmetic across 13,632 gross tons yielded $817,920—before private settlements eventually closed the claims."
+      ]
+    },
+    {
+      "heading": "Why nobody can settle it now",
+      "paragraphs": [
+        "A high-resolution modern sonar and photographic survey of the bow and lower hull might finally test whether shoal damage or hatch failure started the flooding. Yet the one step that could resolve the debate has been legally off-limits for two decades. Because the wreck lies in Canadian waters, Ontario amended its Heritage Act regulations in 2006 (O. Reg. 11/06) to designate the site a protected underwater grave: diving, sending down submersibles, or operating survey gear within 500 metres without a provincial licence carries fines of up to CA$1,000,000.",
+        "With the 29 men resting undisturbed five hundred feet below Lake Superior, the Fitzgerald's record stays exactly as the Coast Guard, the NTSB majority, and Philip Hogue's dissent left it. You can also download the free 12-page Edmund Fitzgerald Case File PDF from our Case Files shelf with the full timeline, chart comparisons and source list."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "U.S. Coast Guard Marine Board of Investigation: SS Edmund Fitzgerald Report (1977)",
+      "url": "https://us-data.org/mi/glm/report/uscg/edmund-fitzgerald-1977/uscg-rep-edmundfitzgerald-1977.html"
+    },
+    {
+      "label": "NTSB Marine Accident Report NTSB-MAR-78-3: SS Edmund Fitzgerald (1978, incl. Hogue dissent)",
+      "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR7803.pdf"
+    },
+    {
+      "label": "Ontario Regulation 11/06: Protected Marine Archaeological Site (Edmund Fitzgerald)",
+      "url": "https://www.ontario.ca/laws/regulation/060011"
+    },
+    {
+      "label": "Great Lakes Shipwreck Historical Society: SS Edmund Fitzgerald Archive",
+      "url": "https://shipwreckmuseum.com/edmund-fitzgerald/"
+    },
+    {
+      "label": "Upper Michigan's Source: 50th Anniversary Bell Ceremony for Edmund Fitzgerald (Nov 2025)",
+      "url": "https://www.uppermichiganssource.com/2025/11/11/50th-anniversary-bell-ceremony-held-edmund-fitzgerald"
+    }
+  ],
+  "topics": [
+    "disaster",
+    "money",
+    "ocean",
+    "history"
+  ],
+  "related_hint": [
+    "ss-richard-montgomery-explosives",
+    "titanic-wreck-2026",
+    "mary-celeste-10-people-no-bodies"
+  ]
+}

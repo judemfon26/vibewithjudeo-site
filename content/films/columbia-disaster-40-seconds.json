@@ -1,0 +1,70 @@
+{
+  "id": "tO7jKGZt-lw",
+  "slug": "columbia-disaster-40-seconds",
+  "h1": "Columbia Disaster: 40 Seconds and the Photo NASA Never Took",
+  "seo_title": "Columbia Disaster: The Last 40 Seconds & Missing Photo",
+  "meta_description": "On 1 February 2003 Space Shuttle Columbia broke apart 16 minutes from landing. The CAIB report, the cancelled DoD photo request and the 40-second crew report.",
+  "dek": "Sixteen minutes from landing, Space Shuttle Columbia broke apart over Texas. What NASA's 400-page crew report rebuilt about the final 40 seconds, and why the wing was never photographed in orbit.",
+  "sections": [
+    {
+      "heading": "Sixteen minutes from home",
+      "paragraphs": [
+        "At 8:44 a.m. Eastern Standard Time on Saturday, 1 February 2003, Space Shuttle Columbia crossed Entry Interface at 400,000 feet above the Pacific with seven astronauts aboard, completing the 16-day STS-107 science mission. Four minutes later, sensors inside the left wing began registering abnormal temperature rises, recorded only on an onboard data recorder that neither Houston nor the crew could see in real time. By 8:53 a.m., observers on the ground in California saw bright flashes peeling off the orbiter's glowing trail.",
+        "As Columbia crossed from New Mexico into Texas, four temperature sensors on the left side failed within seconds of one another and a heat tile broke loose over Littlefield, Texas. At 8:58:39 a.m., the crew received its first cockpit alert: tire-pressure messages from the left main landing gear. Houston called up to say it had seen the readings and missed the crew's previous transmission. Commander Rick Husband began to answer at 8:59:32 a.m., and was cut off mid-word. Five seconds later, according to NASA's 2008 Crew Survival Investigation Report, hydraulic pressure failed and Columbia began losing control."
+      ]
+    },
+    {
+      "heading": "Eighty-one point seven seconds after launch",
+      "paragraphs": [
+        "The chain of events had begun sixteen days earlier, on 16 January 2003, just 81.7 seconds after Columbia lifted off from Kennedy Space Center. At roughly 65,000 feet, a suitcase-sized piece of insulating foam tore away from the external tank's left bipod ramp. Slowing rapidly in the thin air, the foam struck the reinforced carbon-carbon panels on Columbia's left wing leading edge at a relative speed of about 545 miles per hour. Nobody saw the strike live.",
+        "When engineers spotted the impact on launch film the next day, they formed a Debris Assessment Team. Yet foam shedding had occurred on earlier shuttle flights without causing a loss of vehicle, and senior managers had come to treat it as a familiar maintenance nuisance rather than a safety-of-flight threat. To prove the damage after the disaster, investigators mounted a real reinforced carbon-carbon panel at the Southwest Research Institute on 7 July 2003 and fired a 1.67-pound foam block at it—the actual piece from launch was never recovered or weighed. The foam punched a hole roughly 16 by 17 inches straight through the wing."
+      ]
+    },
+    {
+      "heading": "The photo nobody took",
+      "paragraphs": [
+        "While Columbia was still in orbit, engineers made three separate requests for external imagery of the left wing using Department of Defense ground-based optical telescopes. On flight day seven, a formal request reached the military liaison—and lasted less than ninety minutes before NASA's liaison cancelled it, reporting that the agency did not need outside assistance. The Columbia Accident Investigation Board documented a fractured chain of communication in which engineers hesitated to escalate past management channels, including one draft email calling the refusal 'bordering on irresponsible' that was never sent. The Mission Management Team chair later stated publicly that she had not known the damage team wanted orbital images.",
+        "In Volume II, Appendix D.13 of its report, the board examined whether anything could have been done if a breach had been discovered early in the mission. Its after-the-fact engineering analysis concluded that accelerating Space Shuttle Atlantis for an orbital rescue—or attempting an improvised spacewalk repair—would have been extraordinarily challenging, with tight consumables margins, but feasible if started immediately after launch."
+      ]
+    },
+    {
+      "heading": "What NASA found inside the final forty seconds",
+      "paragraphs": [
+        "After more than 25,000 searchers combed East Texas and Louisiana and recovered roughly 84,000 pieces of wreckage, NASA published its 400-page Columbia Crew Survival Investigation Report (SP-2008-565) in December 2008. Defining the final interval from probable loss of control at 8:59:37 a.m. to orbiter breakup at roughly 9:00:18 a.m.—slightly earlier than the CAIB's loss-of-control timestamp—the report showed that the crew kept working the recovery checklist as trained through the final seconds.",
+        "The report also documented sobering lessons about crew equipment: three crew members were not yet wearing gloves, one had not yet donned a helmet, and all six helmet visors were up, which was standard entry procedure at that phase. Its central recommendation shifted future spacecraft design away from relying on astronauts to close visors during sudden emergencies and toward automated suit pressurisation and capsule survival systems built to withstand depressurisation."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Columbia Accident Investigation Board: Report Volume I (26 Aug 2003)",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf"
+    },
+    {
+      "label": "NASA SP-2008-565: Columbia Crew Survival Investigation Report (Dec 2008)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2015/01/298870main_SP-2008-565.pdf"
+    },
+    {
+      "label": "CAIB Report Volume II, Appendix D.13: STS-107 In-Flight Options Assessment",
+      "url": "https://govinfo.library.unt.edu/caib/news/report/pdf/vol2/part13.pdf"
+    },
+    {
+      "label": "CAIB / Southwest Research Institute Foam Impact Test Briefing (7 Jul 2003)",
+      "url": "https://govinfo.library.unt.edu/caib/events/press_briefings/20030707/transcript.html"
+    },
+    {
+      "label": "NASA History: Space Shuttle Columbia Chronology",
+      "url": "https://www.nasa.gov/history/columbia-chronology"
+    }
+  ],
+  "topics": [
+    "disaster",
+    "science",
+    "history"
+  ],
+  "related_hint": [
+    "flight-21-the-bomb-canada-never-solved",
+    "mh370-search-2026",
+    "juliane-koepcke-fell-from-the-sky"
+  ]
+}

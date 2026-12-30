@@ -1,0 +1,69 @@
+{
+  "id": "wqtc7PCt0uc",
+  "slug": "what-if-black-hole-entered-solar-system",
+  "h1": "What If a Black Hole Entered Our Solar System? N-Body Simulation",
+  "seo_title": "What If a Black Hole Entered Our Solar System?",
+  "meta_description": "No black hole is heading for Earth, but we ran an N-body gravity simulation pulling a 10-Sun black hole from 10,000 AU to 1 AU. Which planets go first.",
+  "dek": "No known black hole is heading toward our Solar System. Using our own Newtonian N-body model across six approach distances from 10,000 AU to 1 AU, here is which planet breaks first—and why nothing gets swallowed.",
+  "sections": [
+    {
+      "heading": "Real black holes, and an invented visit",
+      "paragraphs": [
+        "The nearest confirmed black hole to Earth is Gaia BH1, discovered in 2022 because its Sun-like companion star wobbles around an unseen dark mass roughly 1,560 light-years away. In April 2024, astronomers using ESA's Gaia telescope reported Gaia BH3, a 33-solar-mass black hole roughly 2,000 light-years out, while Hubble microlensing teams previously detected an isolated wandering black hole roughly 5,000 light-years away. NASA estimates there are about 50 suspected or confirmed stellar-mass black holes catalogued in the Milky Way out of perhaps tens of millions.",
+        "None of them is coming anywhere near us. Even moving at 40 kilometres per second, Gaia BH1 would take roughly 12 million years to cover 1,560 light-years if it were aimed directly at the Sun—and it is not. To test what gravity would actually do during a close flyby, this film builds a labelled simulation: the Sun, all eight planets, Newtonian gravity, and a hypothetical 10-solar-mass black hole squeezed into a sphere roughly 60 kilometres wide, pulled inward across six stops from 10,000 astronomical units (AU) down to 1 AU."
+      ]
+    },
+    {
+      "heading": "10,000 AU to 100 AU: invisible in the dark",
+      "paragraphs": [
+        "At 10,000 AU—out in the icy Oort Cloud, a distance comparable to the real star Gliese 710's predicted future flyby in about 1.3 million years—nothing breaks in the planetary system. You would not even see the intruder with the naked eye. Unlike the famous glowing orange ring imaged by the Event Horizon Telescope around M87*'s supermassive black hole 55 million light-years away, a lone stellar-mass black hole emits no light of its own; background stars would bend into a microscopic gravitational lensing ring only a few arcseconds across, visible only to patient telescopic surveys.",
+        "Pulling closer to 100 AU—just over half a light-day from Earth, near the heliopause crossed by Voyager 1 in 2012—our 24 randomised N-body flyby runs at 40 km/s still leave every planet bound to the Sun: 24 runs, 24 survivors. Only when we substitute a heavier 33-solar-mass intruder like Gaia BH3 does Neptune begin getting destabilised even from 100 AU."
+      ]
+    },
+    {
+      "heading": "30 AU and 5 AU: a gravitational slingshot, not a vacuum cleaner",
+      "paragraphs": [
+        "The biggest myth about black holes is that they act like cosmic vacuum cleaners swallowing planets whole. In our N-body runs, the black hole never swallows a single planet; it flings them. At Stop 4—30 AU, Neptune's orbital distance—the outer Solar System finally fractures. Across 24 random approach angles at 40 km/s, Neptune is ejected from the Solar System or captured by the intruder in 15 of 24 runs, and Uranus is lost in 8. Slow the intruder down to 10 km/s so its gravitational tug lasts longer, and the damage spikes sharply.",
+        "At Stop 5—5 AU, Jupiter's orbit—the gas giants collapse. Jupiter holds more than twice the mass of all other planets combined, yet in our 24 runs it is lost in 14, Saturn in 21, and Uranus and Neptune in every single run. Remarkably, even after the outer Solar System has been stripped away, Earth survives most passes at 5 AU and even at 3 AU, where Mars is lost in 4 runs while Earth is lost in just 1."
+      ]
+    },
+    {
+      "heading": "1 AU, and the ledger of real vs calculated",
+      "paragraphs": [
+        "Only at Stop 6—passing at 1 AU, Earth's own distance from the Sun—does our planet consistently lose its orbit, flung out or captured in 17 of 24 runs. Even if Earth remained bound on a stretched elliptical path, extreme swings in solar distance would reshape climate catastrophically.",
+        "Throughout the film, every figure is labelled REAL, CALCULATED, or SIMULATION. Real: the catalogued black holes (Gaia BH1, Gaia BH3, EHT images, LIGO's GW150914 gravitational-wave chirp shifted into audible pitch), their distances, and the eight planetary orbits. Calculated: our simplified Newtonian N-body runs (which omit the Kuiper Belt and treat losses as ejection or capture counts across random angles, not odds). Invented: the visit itself."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "ESA / ESO: Gaia BH3 — Most Massive Stellar Black Hole Discovered in Milky Way (Apr 2024)",
+      "url": "https://www.eso.org/public/news/eso2408/"
+    },
+    {
+      "label": "NASA Science: Black Hole Types and Milky Way Estimates",
+      "url": "https://science.nasa.gov/universe/black-holes/types/"
+    },
+    {
+      "label": "Event Horizon Telescope: First Images of M87* and Sagittarius A*",
+      "url": "https://eventhorizontelescope.org/"
+    },
+    {
+      "label": "LIGO / GWOSC: GW150914 First Direct Gravitational Wave Detection",
+      "url": "https://gwosc.org/events/GW150914/"
+    },
+    {
+      "label": "NASA/JPL Voyager: Interstellar Mission & Heliosphere",
+      "url": "https://science.nasa.gov/mission/voyager/"
+    }
+  ],
+  "topics": [
+    "science",
+    "disaster"
+  ],
+  "related_hint": [
+    "what-if-asteroid-apophis-hit-earth",
+    "what-if-yellowstone-erupts",
+    "columbia-disaster-40-seconds"
+  ]
+}

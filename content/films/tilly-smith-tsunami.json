@@ -1,0 +1,70 @@
+{
+  "id": "UzaM-WCSpIc",
+  "slug": "tilly-smith-tsunami",
+  "h1": "Tilly Smith and the 2004 Boxing Day Tsunami: Who Was Warned?",
+  "seo_title": "Tilly Smith Tsunami: How a 10-Year-Old Read the Sea",
+  "meta_description": "On 26 December 2004 a magnitude 9.1 quake sent a tsunami across the Indian Ocean, killing ~228,000. How 10-year-old Tilly Smith spotted it and what followed.",
+  "dek": "On Boxing Day 2004, a magnitude 9.1 earthquake off Sumatra sent a tsunami across fourteen countries. Following the wave on a clock from Simeulue and Banda Aceh to Tilly Smith's beach in Phuket and Sri Lanka.",
+  "sections": [
+    {
+      "heading": "7:58 a.m. off Sumatra, and a warning centre with nobody to call",
+      "paragraphs": [
+        "At 7:58 a.m. local time on Sunday, 26 December 2004, a megathrust fault off the western coast of Sumatra ruptured along roughly 1,300 kilometres of the seafloor. The U.S. Geological Survey measured the earthquake at magnitude 9.1. According to USGS figures, the tsunami it generated killed or left missing roughly 228,000 people across fourteen countries bordering the Indian Ocean.",
+        "Half a world away in Hawaii, where it was still Christmas afternoon, the Pacific Tsunami Warning Center issued its first bulletin fifteen minutes after the rupture. That initial bulletin underestimated the quake at magnitude 8.0 and noted that no Pacific tsunami warning or watch was in effect. Crucially, the Indian Ocean had no basin-wide tsunami warning network and no pre-arranged emergency contact list for coastal officials. When the centre issued a second bulletin sixty-five minutes after the quake raising the magnitude to 8.5 and flagging local tsunami danger, waves had already struck northern Sumatra roughly forty minutes earlier."
+      ]
+    },
+    {
+      "heading": "Simeulue's oral memory and twenty-five minutes in Banda Aceh",
+      "paragraphs": [
+        "The first landmass in the tsunami's path was Simeulue, a small Indonesian island close to the epicentre where waves arrived in roughly eight minutes, according to geologist Lori Dengler. There were no sirens and minimal telecommunications. Yet of roughly 78,000 residents on Simeulue, only seven people died. The island carried a living oral tradition called smong, passed down since a devastating 1907 tsunami: when the earth shakes hard and the sea withdraws, run immediately to high ground without waiting for an official order.",
+        "Just minutes later, at Banda Aceh on the northern tip of Sumatra, survivors felt the ground shake for minutes before the first wall of water surged inland roughly twenty-five minutes after the quake, by one witness's clock. Without an equivalent widespread coastal warning habit or time for outside alerts to arrive, Banda Aceh suffered catastrophic loss of life."
+      ]
+    },
+    {
+      "heading": "Mai Khao Beach, Phuket, and where accounts differ",
+      "paragraphs": [
+        "Roughly two hours after the rupture, the tsunami reached Thailand's west coast and the east coast of Sri Lanka—where survey teams logged the first wave arriving at 8:55 a.m. local time, one hour and fifty-six minutes after the earthquake. Two weeks earlier, in a classroom in Surrey, England, geography teacher Andrew Kearney had shown his pupils footage of a tsunami hitting Hawaii and explained the telltale signs of disturbed, frothing, receding water. One of those pupils was ten-year-old Tilly Smith, holidaying with her family on Mai Khao Beach in Phuket.",
+        "Tilly told her mother Penny that the sea looked wrong and that a tsunami was coming. Her mother later recalled initially thinking it was simply rough surf before Tilly's insistence prompted her father and hotel staff to clear the shoreline. Both the Associated Press and the BBC reported that nobody on that stretch of beach was killed and that roughly 100 people evacuated—though our check found no formal count behind the '100' figure, which first appeared in The Sun on 1 January 2005. Even details of Tilly's own accounts vary slightly across interviews over the years, from the exact hour to whether the water first drew back or came in foaming, a normal artefact of human memory under shock that does not alter the core lesson."
+      ]
+    },
+    {
+      "heading": "What the Indian Ocean built after 2004",
+      "paragraphs": [
+        "In the years following 2004, countries around the basin worked with UNESCO's Intergovernmental Oceanographic Commission to establish the Indian Ocean Tsunami Warning and Mitigation System, connecting deep-ocean pressure sensors, coastal tide gauges, and regional warning centres in India, Indonesia and Australia. Participating nations hold regular basin-wide drills simulating megathrust earthquakes and volcanic tsunamis, including verified exercises in autumn 2025.",
+        "Yet engineers and hazard researchers still point to the hard physical limit exposed on Boxing Day: for coastlines only eight to twenty-five minutes from a near-field fault, technology alone can never outrun a wave. As both Simeulue's smong tradition and a Surrey geography lesson demonstrated, knowing how to read the ground and the sea remains the fastest warning system on Earth."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "USGS Earthquake Hazards: M 9.1 — 2004 Sumatra-Andaman Islands Earthquake",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/official20041226005853450_30"
+    },
+    {
+      "label": "NOAA Center for Tsunami Research (PMEL): 2004 Indian Ocean Tsunami",
+      "url": "https://nctr.pmel.noaa.gov/indo_1204.html"
+    },
+    {
+      "label": "Wikisource: NOAA Pacific Tsunami Warning Center Bulletins (26 Dec 2004)",
+      "url": "https://en.wikisource.org/wiki/2004_Indian_Ocean_tsunami_bulletins"
+    },
+    {
+      "label": "USGS Water Science School: Tsunamis and Tsunami Hazards",
+      "url": "https://www.usgs.gov/water-science-school/science/tsunamis-and-tsunami-hazards"
+    },
+    {
+      "label": "NOAA JetStream: 2004 Indian Ocean Tsunami Maximum Wave Amplitude",
+      "url": "https://www.noaa.gov/jetstream/2004tsu_max"
+    }
+  ],
+  "topics": [
+    "disaster",
+    "science",
+    "people"
+  ],
+  "related_hint": [
+    "juliane-koepcke-fell-from-the-sky",
+    "nepal-glacier-flood-rasuwa",
+    "super-el-nino-2026"
+  ]
+}

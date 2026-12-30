@@ -1,0 +1,74 @@
+{
+  "id": "HMhE9Wy9Jy8",
+  "slug": "mh370-search-2026",
+  "h1": "MH370 Search 2026: Half Done, Nothing Found",
+  "seo_title": "MH370 Search 2026: Six Strands of Evidence & Status",
+  "meta_description": "Ocean Infinity searched 7,571 km² of seabed for MH370 in 2025–26 with no confirmed wreckage, and Malaysia extended the search to June 2027. The six clues.",
+  "dek": "Nearly thirteen years after Malaysia Airlines Flight 370 vanished with 239 people aboard, Ocean Infinity has searched half its new 15,000 km² zone with no confirmed wreckage—and the search has been extended to June 2027.",
+  "sections": [
+    {
+      "heading": "Where the 2025–2026 search stands",
+      "paragraphs": [
+        "At 1:19 a.m. local time on 8 March 2014, Malaysia Airlines Flight 370 checked out of Malaysian airspace at 35,000 feet with 239 people aboard. Roughly a minute later its transponder went dark, beginning the most expensive aviation search in history. Between March 2025 and January 2026, deep-sea robotics firm Ocean Infinity returned to the southern Indian Ocean under a 'no find, no fee' agreement covering a 15,000-square-kilometre priority zone.",
+        "On the twelfth anniversary, 8 March 2026, Malaysia's Ministry of Transport and Air Accident Investigation Bureau reported that Ocean Infinity had surveyed roughly 7,571 square kilometres of seafloor without yielding any findings that confirm the aircraft's location. Roughly half of the contracted area remains unsearched. In late June 2026, Malaysia's cabinet extended the search contract through 30 June 2027, while the families' group Voice370 urged authorities to keep the door open to additional deep-sea operators on the same terms."
+      ]
+    },
+    {
+      "heading": "Military radar and seven satellite handshakes",
+      "paragraphs": [
+        "Every deep-ocean search zone traces back to six distinct strands of evidence, each carrying a different level of official confidence. The first is military radar: after civilian air traffic control lost the transponder, Malaysian military radar tracked an unidentified return making a sharp turnaround back across the Malay Peninsula, passing south of Penang Island at 1:52 a.m., and disappearing northwest of Sumatra at 2:22 a.m. Malaysia's July 2018 Safety Investigation Report concluded the turn was likely flown manually rather than by autopilot, while explicitly warning that the radar's altitude and speed readings were unreliable—only horizontal position was reasonably dependable.",
+        "Three minutes after that final radar return, the Boeing 777's satellite data unit logged back onto an Inmarsat satellite positioned over the Indian Ocean. Over the next six hours it answered routine hourly pings and sent a final log-on at 8:19 a.m.—seven handshakes in total. The system was never engineered for aircraft tracking, yet signal round-trip timing yielded distance rings from the satellite, while tiny frequency shifts indicated whether the jet was flying toward or away from it. That geometry narrowed the final ping to a vast curved line across the southern Indian Ocean known as the seventh arc."
+      ]
+    },
+    {
+      "heading": "The seventh arc, the flaperon, and ocean drift",
+      "paragraphs": [
+        "Between 2014 and 2017, Australia, Malaysia and China spent roughly 200 million Australian dollars scanning 120,000 square kilometres of seabed along the seventh arc. They mapped four historic shipwrecks and found no trace of the Boeing 777. Yet physical confirmation arrived from the sea itself: on 29 July 2015, a barnacle-encrusted right flaperon washed ashore on Réunion Island, followed by confirmed and probable fragments along the coasts of Mozambique, Tanzania, South Africa and Madagascar.",
+        "Australian Transport Safety Bureau investigators noted that damage to a recovered outboard flap section indicated the flaps were most likely retracted at breakup, making a controlled water ditching unlikely. Meanwhile, oceanographers at Australia's CSIRO built drift simulations using replica flaperons and ocean buoys to trace the debris backward across the Indian Ocean, reinforcing a priority band around latitude 35 degrees south along the seventh arc."
+      ]
+    },
+    {
+      "heading": "Unverified claims and the half that remains",
+      "paragraphs": [
+        "In recent years, much of the public attention has gravitated toward a sixth strand: independent analyses using amateur WSPR radio propagation logs or underwater hydrophone recordings, such as a 2024 Scientific Reports paper exploring acoustic signatures from ocean impacts. Investigators treat these cautiously. Both the ATSB (February 2022) and Geoscience Australia (April 2022) reviewed WSPR claims and declined to accept them as validated tracking evidence.",
+        "As the ATSB wrote plainly in its 2017 final operational report, the reasons for MH370's loss cannot be established with certainty until the aircraft is found. No cause has been officially established, and nothing in the record proves who or what controlled the flight. With roughly half of Ocean Infinity's 15,000-square-kilometre target zone still unsearched ahead of the June 2027 deadline, the seventh arc remains an unfinished map—and 239 families are still waiting."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Malaysia Ministry of Transport / AAIB: MH370 Search Operation 2025–2026 Update (8 Mar 2026)",
+      "url": "https://www.mot.gov.my/en/Kenyataan%20Media/Year%202026/MH370%20Search%20Operation%202025-2026%20-%20Update%20to%20Families.pdf"
+    },
+    {
+      "label": "Ocean Infinity: Conclusion of the 2025–26 Search Phase for MH370 (8 Mar 2026)",
+      "url": "https://oceaninfinity.com/news/conclusion-of-the-search-for-malaysian-airlines-flight-mh370/"
+    },
+    {
+      "label": "ATSB: The Operational Search for MH370 — Final Report (3 Oct 2017)",
+      "url": "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf"
+    },
+    {
+      "label": "ATSB Statement on WSPR Analysis for MH370 (Feb 2022)",
+      "url": "https://www.atsb.gov.au/media/news-items/2022/statement-on-mr-richard-godfrey-s-analysis-of-the-location-for-missing-aircraft-mh370"
+    },
+    {
+      "label": "Geoscience Australia: Review of MH370 Data",
+      "url": "https://ga.gov.au/news/news-archive/mh370-data-review"
+    },
+    {
+      "label": "The Star: Malaysia Extends MH370 Wreckage Search to June 2027 (30 Jun 2026)",
+      "url": "https://www.thestar.com.my/news/nation/2026/06/30/malaysia-extends-mh370-wreckage-search"
+    }
+  ],
+  "topics": [
+    "mystery",
+    "disaster",
+    "ocean"
+  ],
+  "related_hint": [
+    "flight-21-the-bomb-canada-never-solved",
+    "amelia-earhart-taraia-object-expedition",
+    "columbia-disaster-40-seconds"
+  ]
+}

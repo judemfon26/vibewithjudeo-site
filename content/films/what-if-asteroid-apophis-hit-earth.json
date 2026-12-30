@@ -1,0 +1,69 @@
+{
+  "id": "IAl7gz-9NVA",
+  "slug": "what-if-asteroid-apophis-hit-earth",
+  "h1": "What If Asteroid Apophis Hit Earth? Minute by Minute",
+  "seo_title": "What If Asteroid Apophis Hit Earth? 2029 Flyby & Model",
+  "meta_description": "Asteroid 99942 Apophis will safely miss Earth on 13 April 2029 by 31,600 km. How to check its orbit yourself, what a 340m impact model shows and DART.",
+  "dek": "Asteroid 99942 Apophis will NOT hit Earth—NASA radar rules out an impact for at least 100 years. Here is the real 13 April 2029 flyby, how to verify its orbit yourself, and what published impact physics models for a 340-metre rock.",
+  "sections": [
+    {
+      "heading": "Friday, 13 April 2029: closer than television satellites, and safely missing",
+      "paragraphs": [
+        "On Friday, 13 April 2029, at roughly 21:45 UTC, asteroid 99942 Apophis—roughly 340 metres across, compared with the 20-metre meteor that injured more than a thousand people over Chelyabinsk in 2013—will glide past Earth at about 31,600 kilometres above the surface. That is roughly one-tenth the distance to the Moon and closer than geostationary television satellites orbiting at 35,786 kilometres, though Apophis passes outside that equatorial ring and poses no danger to satellites or astronauts.",
+        "The European Space Agency estimates roughly two billion people across Europe, Africa and western Asia could spot it with the naked eye as a moving star about as bright as the Little Dipper, crossing more than the full Moon's width every minute at peak speed. And the central fact comes first: Apophis will not hit Earth. In March 2021, NASA/JPL combined radar observations with optical tracking to remove Apophis from the Sentry impact risk table, ruling out any Earth impact for at least 100 years."
+      ]
+    },
+    {
+      "heading": "Would they tell us? Checking the orbit yourself",
+      "paragraphs": [
+        "A recurring internet question asks whether governments would hide an incoming asteroid. Apophis itself shows why that fails: in December 2004, early observations briefly raised its 2029 impact probability to 1 in 37 (2.7 percent)—and astronomers published the number openly before pre-discovery archive images ruled out a 2029 hit that very same month. A narrow 600-metre gravitational keyhole that could have redirected Apophis toward a 2036 impact was closed in 2013, and a final tiny 2068 chance was eliminated in 2021.",
+        "Better still, nobody has to take any agency's word for it. Every positional observation of asteroid 99942 sits in the Minor Planet Center's public archive, and anyone can run its trajectory tonight on NASA's JPL Horizons system or compare independent risk tables published by NASA's CNEOS in California and ESA's NEO Coordination Centre in Europe."
+      ]
+    },
+    {
+      "heading": "Five waves of a 340-metre impact (labelled simulation)",
+      "paragraphs": [
+        "Because no impact corridor exists for Apophis, the hypothetical strike in this film selects an illustrative open-desert point and runs the published Earth Impact Effects Program equations (Collins, Melosh & Marcus, 2005) using standard assumptions: a 340-metre body with an estimated mass around 50 million tonnes striking at 12.6 km/s at a 45-degree angle—releasing roughly 1,000 megatons of kinetic energy. That is an immense regional catastrophe, though still roughly 100,000 times smaller in order of magnitude than the Chicxulub impact that ended the dinosaur era.",
+        "In the model, the effects arrive in five distinct waves rather than a single instant: first thermal radiation at the speed of light; second seismic ground shock rippling through crust; third ballistic ejecta raining rock and gravel outward; fourth the atmospheric air blast—noting openly that the 2005 paper's equations and the public web calculator differ on air-blast strength, so this film speaks the lower calculator figures; and fifth, dust lofted over land or local tsunami waves if an impact struck open ocean."
+      ]
+    },
+    {
+      "heading": "DART, planetary defense, and how Earth hits back in 2029",
+      "paragraphs": [
+        "In September 2022, NASA's DART spacecraft demonstrated that humanity can already deflect an asteroid, slamming into the 160-metre moonlet Dimorphos at roughly 6 km/s and shortening its orbit by 33 minutes—confirmed in Nature papers in 2023 and followed up by ESA's Hera mission, which returned close-up views of the Didymos system in November 2026. Meanwhile, NASA's upcoming NEO Surveyor infrared telescope is built specifically to find dark mid-sized asteroids years in advance.",
+        "In April 2029, Earth itself will conduct a free planetary experiment on Apophis. As the asteroid whips past at 31,600 kilometres, Earth's tidal gravity will stretch and torque the rubble pile, lengthening Apophis's solar year by roughly 100 days, altering its spin, and potentially triggering surface landslides—changes NASA's OSIRIS-APEX and ESA's proposed Ramses missions aim to observe up close."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "NASA/JPL: Earth Is Safe From Asteroid Apophis for 100-Plus Years (25 Mar 2021)",
+      "url": "https://www.jpl.nasa.gov/news/nasa-analysis-earth-is-safe-from-asteroid-apophis-for-100-plus-years/"
+    },
+    {
+      "label": "NASA/JPL CNEOS: Sentry Removed Objects & Close-Approach Data",
+      "url": "https://cneos.jpl.nasa.gov/sentry/removed.html"
+    },
+    {
+      "label": "NASA/JPL CNEOS: December 2004 Apophis News Note (News 146)",
+      "url": "https://cneos.jpl.nasa.gov/news/news146.html"
+    },
+    {
+      "label": "NASA/JPL Horizons System (Public Orbit Calculator)",
+      "url": "https://ssd.jpl.nasa.gov/horizons/app.html"
+    },
+    {
+      "label": "Collins, Melosh & Marcus (2005): Earth Impact Effects Program",
+      "url": "https://impact.ese.ic.ac.uk/ImpactEffects/"
+    }
+  ],
+  "topics": [
+    "science",
+    "disaster"
+  ],
+  "related_hint": [
+    "what-if-yellowstone-erupts",
+    "what-if-black-hole-entered-solar-system",
+    "columbia-disaster-40-seconds"
+  ]
+}

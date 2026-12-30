@@ -1,0 +1,70 @@
+{
+  "id": "DWrj35RtGoc",
+  "slug": "franklin-expedition-what-the-ice-kept",
+  "h1": "Franklin Expedition: What the Ice Kept and the 2026 DNA Matches",
+  "seo_title": "Franklin Expedition: Erebus, Terror & 2026 DNA Matches",
+  "meta_description": "129 men vanished in the Arctic in 1845 on HMS Erebus and Terror. How Inuit oral history, the Victory Point note, the wrecks and 2026 DNA matches rebuilt it.",
+  "dek": "129 men sailed into the Canadian Arctic in 1845 on HMS Erebus and HMS Terror and never returned. Four discoveries—from Inuit testimony in 1854 to four new DNA identifications in May 2026—changed the story.",
+  "sections": [
+    {
+      "heading": "Six names out of 129, more than 180 years later",
+      "paragraphs": [
+        "On 19 May 1845, Sir John Franklin sailed from England with 129 officers and men aboard HMS Erebus and HMS Terror, reinforced bomb vessels fitted with steam locomotive engines and provisioned for roughly three years to chart the final unmapped stretch of the Northwest Passage. Whalers spoke with them in Baffin Bay that July. No European ever saw any of the 129 men alive again.",
+        "More than 180 years later, modern genetics is slowly returning names to the scattered bones of King William Island. Since 2013, archaeologists Douglas Stenton and Robert Park—working with researchers at the University of Waterloo and Lakehead University—have matched skeletal DNA against living descendants. Warrant officer John Gregory of Erebus became the first match in 2021, followed by Erebus captain James Fitzjames in 2024. On 6 May 2026, the team announced four more identifications: William Orren, ship's boy David Young, John Bridgens, and Harry Peglar—bringing the total to six named men out of 129."
+      ]
+    },
+    {
+      "heading": "What Inuit witnesses told John Rae—and why Britain rejected it",
+      "paragraphs": [
+        "Britain dispatched more than thirty search expeditions after Franklin failed to emerge, yet the earliest breakthroughs came not from Royal Navy ships but from Inuit oral testimony. In 1854, Hudson's Bay Company doctor and surveyor John Rae met Inuit near Pelly Bay carrying Franklin relics, including a gold cap band. They told him of roughly forty starving white men dragging a boat south years earlier, and of bodies later found near Back's Great Fish River showing signs of last-resort cannibalism.",
+        "When Rae's report reached London, Victorian society reacted with outrage. Charles Dickens attacked the Inuit testimony in his journal Household Words, insisting British sailors would never resort to cannibalism. Yet five years later, Lady Franklin's privately funded yacht Fox uncovered the expedition's only written message inside a stone cairn at Victory Point on King William Island. The terse 1848 addendum recorded that both ships had been locked in ice since September 1846, Sir John Franklin had died on 11 June 1847, nine officers and fifteen men were already dead, and the 105 survivors were marching south on foot toward Back's Fish River—confirming the geography Inuit witnesses had described all along."
+      ]
+    },
+    {
+      "heading": "Beechey Island and the rethinking of lead poisoning",
+      "paragraphs": [
+        "On Beechey Island, where the expedition spent its first winter of 1845–46, three neatly marked shore graves held John Torrington, John Hartnell and William Braine. When forensic anthropologists exhumed the permafrost-preserved bodies in the 1980s, high lead levels in tissue and bone fuelled a famous hypothesis: poorly soldered tinned food had poisoned the crews and impaired their judgement.",
+        "Over the last decade, however, newer analytical work has overturned lead as the sole or primary villain. Studies by Millar and colleagues (2014–15), Christensen and colleagues (2016), and Swanston and colleagues (2018) using synchrotron X-ray imaging of thumbnail and bone samples showed that the sailors' lead levels fell within ranges seen in contemporary Royal Navy populations and did not spike fatally during the voyage. Today researchers agree there was no single cause: multi-year sea ice entrapment, starvation, scurvy, tuberculosis, pneumonia, cold, and possibly some lead exposure compounded one another."
+      ]
+    },
+    {
+      "heading": "Finding Erebus and Terror where Inuit tradition placed them",
+      "paragraphs": [
+        "For more than a century and a half, neither vessel was found. Then in September 2014, a Parks Canada sonar survey located HMS Erebus upright in shallow water in Wilmot and Crampton Bay—precisely in the region long pointed to by Inuit oral history. Two years later, in September 2016, HMS Terror was discovered remarkably intact in Terror Bay after Inuit crew member Sammy Kogvik reported seeing a ship's mast protruding through the ice years earlier.",
+        "Today Parks Canada and Inuit guardians in Gjoa Haven (Uqsuqtuuq) co-manage the wrecks and their continuing underwater archaeology. Sir John Franklin's own burial place remains unknown. Yet across four waves of discovery, the ice has vindicated the witnesses Victorian Britain refused to believe: for Inuit families in the central Arctic, much of the story was never truly lost."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Nunatsiaq News: After 165 Years, Inuit Knowledge Leads to Franklin's Wrecks",
+      "url": "https://nunatsiaq.com/stories/article/after-165-years-inuit-knowledge-leads-to-franklins-wrecks/"
+    },
+    {
+      "label": "Great Unsolved Mysteries in Canadian History: John Rae's 1854 Report",
+      "url": "https://canadianmysteries.ca/sites/franklin/archive/text/RaeReport_en.htm"
+    },
+    {
+      "label": "CBC News: HMS Erebus Ship's Bell Recovered from Franklin Expedition",
+      "url": "https://www.cbc.ca/news/canada/north/hms-erebus-ship-s-bell-recovered-from-franklin-expedition-1.2826455"
+    },
+    {
+      "label": "PLOS ONE: Lead Exposure in Franklin Expedition Sailors (Swanston et al., 2018)",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0202983"
+    },
+    {
+      "label": "Royal Museums Greenwich: The Victory Point Note and Franklin Expedition",
+      "url": "https://www.rmg.co.uk/stories/topics/franklin-expedition"
+    }
+  ],
+  "topics": [
+    "expedition",
+    "mystery",
+    "history"
+  ],
+  "related_hint": [
+    "everest-green-boots-identified",
+    "amelia-earhart-taraia-object-expedition",
+    "titanic-wreck-2026"
+  ]
+}

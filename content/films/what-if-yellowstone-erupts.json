@@ -1,0 +1,73 @@
+{
+  "id": "1hi3IpdWFE8",
+  "slug": "what-if-yellowstone-erupts",
+  "h1": "What If Yellowstone Erupts? The USGS Ash Model, Explained",
+  "seo_title": "What If Yellowstone Erupts? USGS Ash Model",
+  "meta_description": "Yellowstone is not about to erupt, but what does the published USGS ash model show if it did? Monitoring data, ashfall depths, infrastructure risks and cooling.",
+  "dek": "Yellowstone is not about to erupt. Here is what the published USGS ash model actually shows if a supereruption happened, from the first hour to a year later.",
+  "sections": [
+    {
+      "heading": "What the monitoring actually shows right now",
+      "paragraphs": [
+        "Any honest look at a Yellowstone supereruption has to start with the real instruments in the ground. The U.S. Geological Survey sees no sign of an impending eruption, and the Yellowstone Volcano Observatory's November 2026 monitoring update recorded normal background activity: dozens of small earthquakes a month, flat ground apart from a routine seasonal wobble, and stable hydrothermal readings. Scientists who have imaged the magma reservoir beneath the 85-kilometre caldera describe it largely as crystal mush rather than a liquid chamber primed to blow.",
+        "Yellowstone has produced three massive caldera-forming eruptions in the last 2.1 million years, the most recent roughly 640,000 years ago, when about 1,000 cubic kilometres of rock and ash were ejected. Dividing the two intervals between those three events yields the often-quoted rough average of about 1 in 730,000 per year. The USGS stresses that this number is arithmetic, not a forecast, and most volcanologists expect weeks, months, or years of unmistakable seismic and ground-deformation precursors before any caldera eruption could begin."
+      ]
+    },
+    {
+      "heading": "The umbrella cloud that makes its own wind",
+      "paragraphs": [
+        "In the simulation built for this film, those warning signs have already passed and the clock starts at T plus zero. A supereruption does not look like a single Hollywood explosion. The ground fractures along a ring fault, pyroclastic flows of superheated gas and rock surge outward at more than 80 kilometres an hour, and the roof above the magma reservoir collapses inward to form a new caldera. In published scenarios, the eruption continues for days, a week, or even a month.",
+        "Within an hour, the eruption column climbs 30 to 50 kilometres into the stratosphere, up to five times higher than commercial jets fly. At the top, the plume spreads laterally into a massive umbrella cloud so energetic that it overpowers ordinary weather patterns and pushes ash outward against the prevailing winds. That self-driven umbrella is the mechanism explored in the 2014 USGS modelling paper by Larry Mastin, Alexa Van Eaton and Jacob Lowenstern, which forms the backbone of this film's schematic map."
+      ]
+    },
+    {
+      "heading": "Where the ash lands and what breaks first",
+      "paragraphs": [
+        "In the published month-long model run using January 2001 winds, the heaviest burial falls across the northern Rockies: tens of centimetres to more than a metre within roughly 500 kilometres of the caldera, including cities such as Billings and Casper. Farther across the Midwest, centimetres accumulate, while the coasts see millimetres. That map is one model run under one season's winds, not a prediction, yet its most sobering lesson is how little ash it takes to disrupt modern infrastructure.",
+        "Volcanic ash is not fireplace soot; it is pulverised rock and microscopic glass. Wet ash can weigh twice as much as dry ash, collapsing flat or weak roofs once depths reach 10 centimetres or more. Even a few millimetres can clog water filtration plants, short out high-voltage insulators when damp, strip visibility on highways, and ground aircraft across a continent. Real analogues show the scale: Iceland's far smaller Eyjafjallajökull eruption in 2010 cancelled roughly 100,000 European flights, and in 1989 KLM Flight 867 temporarily lost all four engines after flying through ash over Alaska."
+      ]
+    },
+    {
+      "heading": "How cold would the planet get?",
+      "paragraphs": [
+        "Beyond ashfall, sulfur gas pumped into the stratosphere converts into reflective aerosol droplets that dim sunlight. Real historical eruptions establish the baseline: Mount Pinatubo in 1991 cooled global average temperatures by roughly half a degree Celsius for about two years, and Mount Tambora in 1815 triggered the following year's famous crop failures across the Northern Hemisphere.",
+        "For a Yellowstone-scale blast, however, climate scientists are openly divided. Older estimates warned of severe multi-year cooling, while a 2024 Journal of Climate study by Zachary McGraw and colleagues, highlighted by NASA, argued that larger sulfur particles fall out faster and scatter light less efficiently, limiting global cooling more than earlier models assumed. That split is part of the record. In this film, every figure is labelled REAL, MODEL, or SIMULATION so the published science stays cleanly separated from the hypothetical clock."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "USGS: Questions About Supervolcanoes (Yellowstone)",
+      "url": "https://www.usgs.gov/volcanoes/yellowstone/questions-about-supervolcanoes"
+    },
+    {
+      "label": "USGS Yellowstone Volcano Observatory: Monthly Volcano Updates",
+      "url": "https://www.usgs.gov/volcanoes/yellowstone/volcano-updates"
+    },
+    {
+      "label": "USGS YVO: Modeling Ash Distribution from a Yellowstone Supereruption (Mastin et al., 2014)",
+      "url": "https://www.usgs.gov/observatories/yvo/news/modeling-ash-distribution-yellowstone-supereruption"
+    },
+    {
+      "label": "AGU Press Release: Yellowstone Supereruption Would Send Ash Across North America (27 Aug 2014)",
+      "url": "https://news.agu.org/press-release/yellowstone-supereruption-would-send-ash-across-north-america/"
+    },
+    {
+      "label": "NASA: Can Volcanic Super-Eruptions Lead to Major Cooling? Study Suggests No (McGraw et al., 2024)",
+      "url": "https://www.nasa.gov/general/can-volcanic-super-eruptions-lead-to-major-cooling-study-suggests-no/"
+    },
+    {
+      "label": "USGS Volcanic Ash Impacts: Air Routes and Eyjafjallajökull",
+      "url": "https://volcanoes.usgs.gov/volcanic_ash/ash_clouds_air_routes_eyjafjallajokull.html"
+    }
+  ],
+  "topics": [
+    "disaster",
+    "science"
+  ],
+  "related_hint": [
+    "what-if-asteroid-apophis-hit-earth",
+    "what-if-black-hole-entered-solar-system",
+    "super-el-nino-2026"
+  ]
+}
