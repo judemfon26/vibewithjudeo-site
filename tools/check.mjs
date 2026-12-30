@@ -50,11 +50,12 @@ for (const file of html) {
     const w = src.match(/<div class="writeup">([\s\S]*?)<\/div>/);
     const n = w ? countWords(w[1]) : 0;
     if (n < 300) fail(file, `write-up only ${n} words (< 300)`);
+    const unpublished = src.includes('<meta name="robots" content="noindex">');
     const vo = ld.find((j) => j["@type"] === "VideoObject");
-    if (!vo) fail(file, "missing VideoObject JSON-LD");
-    else for (const k of ["name", "description", "thumbnailUrl", "uploadDate", "duration", "embedUrl", "contentUrl"]) if (!vo[k]) fail(file, `VideoObject missing ${k}`);
+    if (!unpublished && !vo) fail(file, "missing VideoObject JSON-LD");
+    if (vo) for (const k of ["name", "description", "thumbnailUrl", "uploadDate", "duration", "embedUrl", "contentUrl"]) if (!vo[k]) fail(file, `VideoObject missing ${k}`);
     if (!ld.find((j) => j["@type"] === "BreadcrumbList")) fail(file, "missing BreadcrumbList JSON-LD");
-    if (!/class="lite"[^>]*data-id="/.test(src)) fail(file, "missing click-to-load player");
+    if (!unpublished && !/class="lite"[^>]*data-id="/.test(src)) fail(file, "missing click-to-load player");
     if (/<iframe/i.test(src)) fail(file, "iframe present in static HTML (must load only on click)");
     if (!src.includes(`action="${site.kitFormAction}"`)) fail(file, "signup form missing");
   }
@@ -102,7 +103,7 @@ for (const m of sm.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (!fs.existsSync(path.join(DIST, p, p.endsWith("/") ? "index.html" : ""))) errors.push(`sitemap: ${m[1]} has no page`);
 }
 const filmDirs = fs.readdirSync(path.join(DIST, "films"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-for (const d of filmDirs) if (!sm.includes(`${SITE_URL}/films/${d}/`)) errors.push(`sitemap: missing /films/${d}/`);
+for (const d of filmDirs) { const p = fs.readFileSync(path.join(DIST, "films", d, "index.html"), "utf8"); if (!p.includes('<meta name="robots" content="noindex">') && !sm.includes(`${SITE_URL}/films/${d}/`)) errors.push(`sitemap: missing /films/${d}/`); }
 for (const f of ["robots.txt", "CNAME", "favicon.ico", "404.html"]) if (!fs.existsSync(path.join(DIST, f))) errors.push(`missing ${f}`);
 
 // video status
