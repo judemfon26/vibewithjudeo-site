@@ -25,14 +25,16 @@ const films = fs
   .filter((f) => f.endsWith(".json"))
   .map((f) => {
     const film = JSON.parse(fs.readFileSync(path.join(ROOT, "content/films", f), "utf8"));
+    if (`${film.slug}.json` !== f) throw new Error(`slug/file mismatch in ${f}`);
+    if (film.status && film.status !== "published") return { ...film, yt: null, unpublished: true };
     const v = yt[film.id];
     if (!v) throw new Error(`No YouTube metadata for ${film.id} (${f}). Run tools/refresh_youtube.py`);
     if (v.availability !== "public") throw new Error(`${film.id} is not public (${v.availability}); remove ${f}`);
-    if (`${film.slug}.json` !== f) throw new Error(`slug/file mismatch in ${f}`);
     return { ...film, yt: v };
   })
-  .sort((a, b) => (b.yt.timestamp || 0) - (a.yt.timestamp || 0));
-const bySlug = Object.fromEntries(films.map((f) => [f.slug, f]));
+  .sort((a, b) => ((b.yt?.timestamp) || 0) - ((a.yt?.timestamp) || 0));
+const allFilms = films; const publishedFilms = films.filter((f) => !f.unpublished);
+const bySlug = Object.fromEntries(publishedFilms.map((f) => [f.slug, f]));
 
 // ---------- helpers ----------
 const esc = (s) =>
@@ -190,15 +192,15 @@ const add = (urlPath, html) => pages.push({ urlPath, html });
 // Home
 {
   const r = "";
-  const latest = films.slice(0, site.homeLatestCount);
+  const latest = publishedFilms.slice(0, site.homeLatestCount);
   const body = `<section class="hero wrap">
 <p class="label">Documentaries · Expeditions · Disasters · Mysteries · Money</p>
 <h1>Real stories, told from the record</h1>
 <p class="lede">Vibe with Judeo is a YouTube channel of narrated documentaries, made in ${esc(site.city)} by ${esc(site.owner)}. Each film follows a real story: an expedition, a disaster, an unsolved mystery or a question about money. We use real footage, let the people involved speak in their own words, and list every source so you can check our work.</p>
-<p class="actions"><a class="btn" href="films/${films[0].slug}/">Watch the latest film</a> <a class="btn btn-ghost" href="${site.subscribeUrl}" rel="noopener">Subscribe on YouTube</a></p>
+<p class="actions"><a class="btn" href="films/${publishedFilms[0].slug}/">Watch the latest film</a> <a class="btn btn-ghost" href="${site.subscribeUrl}" rel="noopener">Subscribe on YouTube</a></p>
 </section>
 <section class="wrap" aria-labelledby="latest-h">
-<div class="section-head"><h2 id="latest-h">Latest films</h2><a class="text-link" href="films/">All ${films.length} films</a></div>
+<div class="section-head"><h2 id="latest-h">Latest films</h2><a class="text-link" href="films/">All ${publishedFilms.length} films</a></div>
 <div class="grid">${latest.map((f) => card(r, f)).join("\n")}</div>
 </section>
 <section class="wrap prose"><h2>Documentaries built to be checked</h2>
@@ -231,16 +233,16 @@ const add = (urlPath, html) => pages.push({ urlPath, html });
 <section class="wrap prose"><p>This archive collects every long-form Vibe with Judeo documentary in one place, newest first. Each film page is more than a video embed: you will find a written summary of the story, chapter markers that jump to the moment you want, and the sources behind the narration, so a claim made in the film can be checked against the record it came from.</p>
 <p>If you are new here, start by shelf. <a href="../topics/expeditions/">Expeditions</a> is for journeys measured in years and continents. <a href="../topics/disasters/">Disasters</a> covers wrecks, floods and extreme weather, told through investigations rather than spectacle. <a href="../topics/mysteries/">Mysteries</a> works through the unanswered questions people argue about, with evidence and legend kept apart. <a href="../topics/money/">Money</a> follows housing, markets and the numbers behind the headlines. People-focused films, from mountaineers to explorers, are woven through all four shelves.</p>
 <p>Every film is free to watch on YouTube, and the biggest stories also have a free <a href="../case-files/">Case File</a> PDF with the full timeline and maps. How the films are researched, and how mistakes are corrected, is set out in our <a href="../editorial-policy/">editorial policy</a>. The channel is made by <a href="../author/jude-akpan/">Jude Akpan</a> in Vancouver, Canada.</p></section>
-<section class="wrap"><div class="grid">${films.map((f) => card(r, f, "h2")).join("\n")}</div></section>
+<section class="wrap"><div class="grid">${publishedFilms.map((f) => card(r, f, "h2")).join("\n")}</div></section>
 <div class="wrap">${signup(r, { id: "films-signup" })}</div>`;
   add("/films/", layout({
     urlPath: "/films/",
     title: "Documentary Films · Vibe with Judeo",
-    description: `All ${films.length} Vibe with Judeo documentaries: Amelia Earhart, Karl Bushby, Everest, North Sentinel, the Congo Basin, El Niño and more, each with sources.`,
+    description: `All ${publishedFilms.length} Vibe with Judeo documentaries: Amelia Earhart, Karl Bushby, Everest, North Sentinel, the Congo Basin, El Niño and more, each with sources.`,
     body,
     jsonld: [{
       "@context": "https://schema.org", "@type": "ItemList",
-      itemListElement: films.map((f, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/films/${f.slug}/`), name: f.h1 })),
+      itemListElement: publishedFilms.map((f, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/films/${f.slug}/`), name: f.h1 })),
     }],
   }));
 }
@@ -248,13 +250,24 @@ const add = (urlPath, html) => pages.push({ urlPath, html });
 // Film pages
 for (const f of films) {
   const r = "../../";
+  if (f.unpublished) {
+    const urlPath = `/films/${f.slug}/`;
+    const sections = f.sections.map((s) => `<h2>${esc(s.heading)}</h2>\n${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("\n")}`).join("\n");
+    const sourcesHtml = `<section class="sources" aria-labelledby="src-h"><h2 id="src-h">Sources &amp; further reading</h2><ul>${f.sources.map((s) => s.url ? `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>` : `<li>${esc(s.label)}</li>`).join("")}</ul></section>`;
+    const rel = publishedFilms.slice(0, 3);
+    const body = `<article class="film"><div class="wrap narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="${r}">Home</a> <span aria-hidden="true">/</span> <a href="${r}films/">Films</a></nav><p class="label">${f.topics.map((t) => esc(TOPIC[t] || t)).join(" · ")} · Coming soon</p><h1>${esc(f.h1)}</h1><p class="dek">${esc(f.dek)}</p><aside class="notice" role="note">${esc(f.status_note || "This film is not yet published.")}</aside><div class="writeup">${sections}</div>${sourcesHtml}${signup(r, { id: "film-signup" })}${shopBlock(r)}</div><section class="wrap related" aria-labelledby="rel-h"><h2 id="rel-h">More films</h2><div class="grid">${rel.map((o) => card(r, o, "h3")).join("\n")}</div></section></article>`;
+    const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Films", item: abs("/films/") }, { "@type": "ListItem", position: 3, name: f.h1, item: abs(urlPath) }] };
+    const article = { "@context": "https://schema.org", "@type": "Article", headline: f.h1, description: f.meta_description, author: { "@type": "Person", name: site.owner, url: abs("/author/jude-akpan/") }, publisher: { "@type": "Organization", name: site.name, url: abs("/") }, mainEntityOfPage: abs(urlPath), inLanguage: "en" };
+    add(urlPath, layout({ urlPath, title: f.seo_title, description: f.meta_description, body, jsonld: [article, crumbs], extraHead: '<meta name="robots" content="noindex">\n' }));
+    continue;
+  }
   const v = f.yt;
   const urlPath = `/films/${f.slug}/`;
   const chapters = v.chapters || [];
   const related = [];
   for (const s of f.related_hint || []) if (bySlug[s] && s !== f.slug && !related.includes(bySlug[s])) related.push(bySlug[s]);
-  for (const o of films) if (related.length < 3 && o !== f && !related.includes(o) && o.topics.some((t) => f.topics.includes(t))) related.push(o);
-  for (const o of films) if (related.length < 3 && o !== f && !related.includes(o)) related.push(o);
+  for (const o of publishedFilms) if (related.length < 3 && o !== f && !related.includes(o) && o.topics.some((t) => f.topics.includes(t))) related.push(o);
+  for (const o of publishedFilms) if (related.length < 3 && o !== f && !related.includes(o)) related.push(o);
   const rel3 = related.slice(0, 3);
 
   const sections = f.sections.map((s) => `<h2>${esc(s.heading)}</h2>
@@ -537,7 +550,7 @@ simple("/editorial-policy/", {
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: abs("/") }, { "@type": "ListItem", position: 2, name: "Topics", item: abs("/topics/") }] }],
   }));
   for (const [slug, topic, name, blurb] of HUBS) {
-    const list = films.filter((f) => f.topics.includes(topic));
+    const list = publishedFilms.filter((f) => f.topics.includes(topic));
     add(`/topics/${slug}/`, layout({
       urlPath: `/topics/${slug}/`, title: `${name} Documentaries · Vibe with Judeo`,
       description: `${blurb} Watch ${list.length} Vibe with Judeo ${name.toLowerCase()} films with summaries, chapters and sources.`,
@@ -585,7 +598,7 @@ pages.push({
     body: `<div class="wrap narrow page-head prose"><p class="label">404</p><h1>This page isn't here</h1>
 <p class="lede">The link may be old, or the page may have moved. The films are all still here.</p>
 <p><a class="btn" href="films/">Browse all films</a> <a class="btn btn-ghost" href="./">Go to the home page</a></p></div>
-<section class="wrap"><div class="grid">${films.slice(0, 3).map((f) => card("", f)).join("\n")}</div></section>`,
+<section class="wrap"><div class="grid">${publishedFilms.slice(0, 3).map((f) => card("", f)).join("\n")}</div></section>`,
   }),
 });
 
@@ -604,7 +617,7 @@ fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 
 const sm = pages.filter((p) => !p.urlPath.endsWith(".html") && !p.html.includes('<meta name="robots" content="noindex">')).map((p) => {
   const f = films.find((x) => `/films/${x.slug}/` === p.urlPath);
-  const lastmod = f ? isoDate(f.yt.upload_date) : BUILD_DATE;
+  const lastmod = f?.yt ? isoDate(f.yt.upload_date) : BUILD_DATE;
   const video = f ? `
     <video:video>
       <video:thumbnail_loc>${abs(`/img/films/${f.slug}-1280.jpg`)}</video:thumbnail_loc>
@@ -623,4 +636,4 @@ ${sm.join("\n")}
 `);
 
 console.log(`Built ${pages.length} pages (${films.length} films) -> dist/  [SITE_URL=${SITE_URL}]`);
-for (const f of films) console.log(`  ${f.id.padEnd(12)} ${String(words(f)).padStart(4)} words  /films/${f.slug}/`);
+for (const f of films) console.log(`  ${(f.id||"unpublished").padEnd(12)} ${String(words(f)).padStart(4)} words  /films/${f.slug}/`);
