@@ -1,0 +1,63 @@
+{
+  "id": null,
+  "slug": "russias-war-in-ukraine-12-years-mapped",
+  "status": "unpublished",
+  "status_note": "Film complete in December 2026 and awaiting Jude's final publication decision. No public video link yet.",
+  "h1": "Russia's War in Ukraine, 12 Years Mapped: The Documentary",
+  "seo_title": "Russia's War in Ukraine Mapped | Documentary",
+  "meta_description": "Twelve years of war in Ukraine mapped in 3D, from Crimea in 2014 to the full-scale invasion, with the geography and numbers shown as they are spoken.",
+  "dek": "A 3D simulation film that maps twelve years of Russia's war against Ukraine, city by city, so the geography of the conflict can be seen rather than only described.",
+  "sections": [
+    {
+      "heading": "Why a map, and why twelve years",
+      "paragraphs": [
+        "Most coverage of the war in Ukraine begins in February 2022, when Russia launched its full-scale invasion. This film begins eight years earlier, in 2014, when Russia seized and annexed Crimea and armed separatists took parts of the Donbas. That longer frame matters, because the lines on the map in 2022 were not drawn from nothing. They grew out of territory already taken, borders already contested, and a conflict that had already killed thousands of people while much of the world looked elsewhere.",
+        "The film is built as a moving map. Instead of cutting between talking heads and archive clips, it stays with the terrain: the Black Sea coast, the Dnipro river, the industrial east, and the roads and rail lines that armies actually move along. Cities appear first as ordinary places, with homes, ports and power stations, and only then as objectives. That order is deliberate. A city name in a headline is an abstraction. A city shown whole, then fought over, is a place where people lived."
+      ]
+    },
+    {
+      "heading": "From Crimea to the Donbas",
+      "paragraphs": [
+        "In February and March 2014, unmarked Russian forces took control of Crimea, and a referendum held under occupation was used to claim annexation, a move Ukraine and most of the world do not recognise. Weeks later, armed groups seized buildings in Donetsk and Luhansk oblasts, and a war began in the Donbas that settled into trenches, artillery exchanges and a front line that barely moved for years. The Minsk agreements tried to freeze that conflict, but they never resolved who controlled the border or the territory.",
+        "The film shows that frozen war honestly, because it explains what followed. By 2021 the front line in the east was fortified on both sides, Ukraine's army had been rebuilt by eight years of fighting, and Russia had massed forces on three sides of the country. When the full-scale invasion came on 24 February 2022, it was not one attack but several at once: toward Kyiv from Belarus, into Kharkiv in the northeast, across the Donbas, and up from Crimea toward Kherson and Mariupol."
+      ]
+    },
+    {
+      "heading": "The invasion, shown at ground level",
+      "paragraphs": [
+        "The Kyiv offensive failed within weeks, and Russian forces withdrew from the north after the battle for the capital and the exposure of atrocities in towns such as Bucha. In the east and south the war became slower and heavier: the siege of Mariupol, the fight for Sievierodonetsk and Lysychansk, Ukraine's counteroffensives around Kharkiv and Kherson in late 2022, and then the long, grinding battles for Bakhmut, Avdiivka and other towns whose names became shorthand for attrition. Each phase is shown where it happened, at a zoom close enough to see streets and river crossings rather than only arrows.",
+        "Numbers are spoken and shown together, because scale is easy to lose. Distances, force sizes and casualty estimates are labelled as estimates where they are estimates, and the film distinguishes between verified losses and claims made by either side. That discipline matters in a war where information is itself a weapon, and where both governments publish figures designed to shape opinion as much as to inform it."
+      ]
+    },
+    {
+      "heading": "What the map cannot show",
+      "paragraphs": [
+        "A map can show who holds a town. It cannot show what holding it cost, or what life is like under occupation, or how many people have left. The United Nations has recorded millions of Ukrainians displaced inside the country and abroad, and civilian casualties verified by its human rights office are understood to be an undercount, because access to occupied and frontline areas is limited. The film keeps those human figures beside the military ones, so territory is never treated as the only measure of the war.",
+        "This page is the companion record for the film: the summary, the method and the sources in one place. The film itself is an animated simulation built from public reporting and reference material, not footage from the front, and it should be read that way. Where the record is disputed, the film says so. Where it is settled, such as the illegality of annexation under international law, it says that too."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "United Nations: Ukraine emergency and displacement figures",
+      "url": "https://www.un.org/en/global-issues/ukraine"
+    },
+    {
+      "label": "UN Human Rights Office: civilian casualty reports on Ukraine",
+      "url": "https://www.ohchr.org/en/countries/ukraine"
+    },
+    {
+      "label": "NATO: Russia's war of aggression against Ukraine",
+      "url": "https://www.nato.int/cps/en/natohq/topics_192648.htm"
+    },
+    {
+      "label": "International Court of Justice: cases concerning Ukraine",
+      "url": "https://www.icj-cij.org/cases"
+    }
+  ],
+  "topics": [
+    "history",
+    "disaster"
+  ],
+  "related_hint": []
+}
